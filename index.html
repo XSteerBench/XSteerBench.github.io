@@ -7,7 +7,7 @@
 <meta name="description" content="XSteer: A Benchmark for Robot Policy Steerability across Instructions, Demonstrations, and Failures">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@500;600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
 /* VOICE  launch page for a robotics benchmark: confident, technical, every number from the report
    IDEA   a robot test cell: one scene, one robot, and a switch that changes only the cue
@@ -541,6 +541,80 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
 .rwt span{min-width:0}
 .rwt small{font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:900px){.rwtabs{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:220px;overflow-x:auto;padding-bottom:4px}}
+
+/* serif headings (omni-style) */
+h2,.intro h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
+.intro h1{font-size:clamp(28px,3.1vw,46px);line-height:1.12}
+/* cue -> behavior rows */
+.intro .nm{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.05em}
+.cvrows{display:grid;gap:0;margin-top:8px;border-top:1px solid var(--line)}
+.cvr{display:grid;grid-template-columns:minmax(220px,1.25fr) minmax(0,1fr) 30px minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
+.cvr .m{display:grid;gap:8px;align-content:start;padding-top:2px}
+.cvr .tag{display:inline-flex;align-items:center;gap:7px;width:max-content;padding:5px 10px;border-radius:99px;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.cvr .tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.cvr .pf{font:500 12px/1.3 "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.02em}
+.cvr .what{font:500 19px/1.3 "EB Garamond",Georgia,serif;color:var(--ink)}
+.cvr .sep{align-self:center;justify-self:center;margin-top:28px;font:600 12px/1 "JetBrains Mono",monospace;color:var(--mute)}
+.cvr .sep.arrow{font-size:20px;color:var(--c)}
+.cvc{margin:0;display:grid;gap:8px}
+.cvc figcaption{display:flex;gap:8px;align-items:baseline;min-height:2.6em;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.cvc figcaption b{flex:none;font:600 10.5px/1.5 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--c)}
+.cvc .v{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0c1222;border:1px solid var(--line)}
+.cvc video,.cvc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cvc .spd{position:absolute;right:8px;top:8px;padding:3px 7px;border-radius:6px;background:rgba(10,14,24,.72);color:#fff;font:600 10.5px/1 "JetBrains Mono",monospace}
+@media(max-width:860px){.cvr{grid-template-columns:1fr 1fr}.cvr .m{grid-column:1/-1}.cvr .sep{display:none}}
+
+/* benchmark stage */
+.bstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,1.15fr) minmax(0,1fr);gap:clamp(12px,2vw,32px);align-items:start;margin:10px 0 34px}
+.bpanel h3{font:500 clamp(20px,1.8vw,26px)/1.1 "EB Garamond",Georgia,serif;letter-spacing:-.005em;margin:0 0 18px}
+.bpanel:last-child h3{text-align:right}
+.bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
+.bgrid.hands .wide{grid-column:span 1}
+.rb{margin:0;display:grid;justify-items:center;gap:6px;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.bstage.in .rb{opacity:1;transform:none}
+.rb .im{height:clamp(64px,6.4vw,92px);display:flex;align-items:flex-end;justify-content:center;width:100%}
+.rb img{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.rb:hover img{transform:translateY(-4px) scale(1.06)}
+.rb.tall .im{height:clamp(104px,10vw,150px)}
+.rb b{font:600 13.5px/1.15 Inter,sans-serif;color:var(--ink)}
+.rb small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
+.bgrid4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bdonut{display:grid;justify-items:center;gap:6px;position:relative}
+#donut{width:100%;max-width:470px;overflow:visible}
+#donut path{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s;stroke:#fff;stroke-width:2.5;stroke-linejoin:round}
+#donut g.seg.dim path{opacity:.35}
+#donut g.seg.hot path{filter:drop-shadow(0 6px 10px rgba(12,18,34,.25))}
+#donut text{stroke:none;pointer-events:none;font-family:Inter,sans-serif;text-anchor:middle;dominant-baseline:middle}
+#donut .lb{font-weight:600;font-size:11.5px;fill:#13203d;transition:opacity .4s}
+#donut .lb.w{fill:#fff}
+#donut .lb tspan.n{font-weight:500;font-size:11px}
+#donut .tl{font-weight:700;font-size:14px;fill:#fff}
+#donut .ctr{font:700 40px "Inter Tight",Inter,sans-serif;fill:var(--ink);letter-spacing:-.02em}
+#donut .ctl{font-size:14px;fill:var(--mute);font-weight:500}
+.btag{margin:4px 0 0;white-space:nowrap;font:600 clamp(13px,1.15vw,17px)/1.3 "Inter Tight",Inter,sans-serif;color:var(--ink);text-align:center}
+.btag i{font-style:normal;color:var(--mute);margin:0 6px}
+.mxrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:stretch;margin-bottom:28px}
+.mxrow .def{margin-top:0}
+@media(max-width:1180px){.bstage{grid-template-columns:1fr 1fr}.bdonut{grid-column:1/-1;order:-1}.bpanel:last-child h3{text-align:left}}
+@media(max-width:760px){.bstage{grid-template-columns:1fr}.mxrow{grid-template-columns:1fr}}
+
+.mxrow .def{display:flex;flex-direction:column;gap:12px;padding:clamp(18px,2vw,28px);border-radius:18px;border-left-width:4px;min-height:0;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 7%,var(--panel)),var(--panel))}
+.mxrow .def .ctx{font-size:12.5px;margin:0}
+.mxrow .def b{font:500 clamp(30px,2.8vw,40px)/1 "EB Garamond",Georgia,serif;letter-spacing:-.01em}
+.mxrow .def p{font-size:17px;line-height:1.6;margin:0;color:var(--ink);opacity:.78}
+.mxrow .def .st{margin-top:auto;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:end;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--c) 22%,var(--line))}
+.mxrow .def .st .n{font:700 clamp(34px,3.2vw,46px)/1 "Inter Tight",Inter,sans-serif;color:var(--c);letter-spacing:-.02em}
+.mxrow .def .st .n small{font:500 14px Inter,sans-serif;color:var(--mute);margin-left:6px;letter-spacing:0}
+.mxrow .def .st .bar{align-self:center;height:8px;border-radius:99px;background:color-mix(in srgb,var(--c) 14%,var(--bg));overflow:hidden}
+.mxrow .def .st .bar i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mxrow .def .st .shr{grid-column:2;font-size:13px;color:var(--mute);margin-top:-2px}
+
+.mxrow .mx{gap:8px;grid-template-columns:104px repeat(4,minmax(0,1fr));align-content:stretch;grid-template-rows:auto 1.5fr 1fr 1fr}
+.mxrow .mx .h{font-size:15.5px;padding:4px 4px 8px}
+.mxrow .mx .r{font-size:17px}
+.mxrow .cell{min-height:68px;padding:8px;font-size:16px;border-radius:12px}
+.mxrow .cell .sp{font-size:15.5px;padding:7px 10px}
 </style>
 </head>
 <body>
@@ -752,20 +826,34 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-betw
   </div>
 </div></section>
 
+<section class="band tight" id="pairs"><div class="wrap">
+  <p class="eyebrow">Cue → behavior</p>
+  <div class="head"><h2>Same scene, different cue</h2><p class="lede">Each row starts from one scene. Change only the cue, and the robot does something different. Rollouts are successful episodes from the benchmark.</p></div>
+  <div class="cvrows" id="cvrows"></div>
+</div></section>
+
 <section class="band tight" id="benchmark"><div class="wrap">
   <div class="head"><h2>One capability map for all three tracks</h2><p class="lede">Splits are organized by what steering demands of the policy: grounding the cue in the scene, controlling the motion the way it asks, composing known skills into new sequences, and recovering when things go wrong. Every task breaks the training habit, so success can only come from the cue. Click a split to see how it is built.</p></div>
-  <div class="two">
-    <div>
-      <div class="mx" id="mx"></div>
-      <div class="def" id="def" aria-live="polite"></div>
+  <div class="bstage" id="bstage">
+    <div class="bpanel">
+      <h3>Arms &amp; whole-body robots</h3>
+      <div class="bgrid c3" id="barms"></div>
     </div>
-    <div class="card">
-      <h3>Tasks per platform</h3>
-      <div class="tabs" role="tablist" id="stabs" style="margin:10px 0 12px"></div>
-      <div class="legend" id="slegend"></div>
-      <div id="sbars"></div>
+    <div class="bdonut">
+      <svg id="donut" viewBox="-210 -210 420 420" role="img" aria-label="2,020 tasks: Instruct 1,100, Imitate 720, Iterate 200"></svg>
+      <p class="btag">One cue interface <i>·</i> any policy <i>·</i> any embodiment</p>
+    </div>
+    <div class="bpanel">
+      <h3>Grippers &amp; dexterous hands</h3>
+      <div class="bgrid c3" id="bhands"></div>
+      <div class="bgrid bgrid4" id="bhands2" style="margin-top:18px"></div>
     </div>
   </div>
+  <div class="mxrow">
+    <div class="mx" id="mx"></div>
+    <div class="def" id="def" aria-live="polite"></div>
+  </div>
+<div hidden><div id="stabs"></div><div id="slegend"></div><div id="sbars"></div></div>
   <div class="metrics">
     <div class="metric"><h3>Success rate</h3><div class="f">SR<sub>j</sub>(g) = (1/K) Σ<sub>k</sub> s(o<sub>j,k</sub>, g)</div><p>K trials per item. Acting as in training is not enough, so a success already requires following the cue.</p></div>
     <div class="metric"><h3>Steering ratio</h3><div class="f">Steer = mean<sub>j</sub> min(1, SR<sub>j</sub>(g) / SR<sub>j</sub>(ḡ))</div><p>Share of the policy's original capability that the cue redirects to the new behavior, paired with the original task ḡ under the same seeds.</p></div>
@@ -1083,7 +1171,8 @@ const TR=[["Instruct","var(--tell)",[["Semantic","Spatial","Rebind"],["Motion"],
 const DEF={Semantic:"The target is referred to by wording absent from training, so the policy must resolve it through meaning, not memorized surface form.",Spatial:"Several candidates that only a spatial relation distinguishes. A group of instructions differing only in the relation is solved only when every one is followed.",Rebind:"Familiar objects and destinations composed into a pairing never seen in training, such as the mug into the drawer instead of the cabinet.",Motion:"The goal is preserved while the scene invalidates the trained path, so the policy must reach it in the manner the instruction specifies.",Composition:"Familiar sub-tasks chained in an order absent from training.",Target:"Built on Spatial and Rebind. Positions do not transfer across layouts, so objects and destinations must be identified by appearance and relation.",Manner:"Built on Motion. The demonstrated trajectory does not fit the test layout; the policy must extract how the action is performed.",Sequence:"Built on Composition. The order of sub-tasks is conveyed only by the demonstration.",Execution:"Adjust continuous parameters of the action, such as force or position, once the failed attempt shows them to fall short.",Planning:"Switch to another mastered strategy once the failed attempt shows the trained one is infeasible.",Natural:"Learn from failures that arise in the policy's own normal execution and raise success on the next attempt.",Perturb:"Restore task progress after an external disturbance interrupts execution."};
 const CAPS=["Ground.","Motor","Compos.","Recov."];
 $("mx").innerHTML=`<div></div>${CAP.map((c,i)=>`<div class="h"><span class="lg">${c}</span><span class="sh">${CAPS[i]}</span></div>`).join("")}`+TR.map(([n,c,cells])=>`<div class="r" style="--c:${c}"><i></i>${n}</div>`+cells.map((s,j)=>s.length?`<div class="cell" style="--c:${c}">${s.map(x=>`<button type="button" class="sp" data-s="${x}" data-ctx="${n} · ${CAP[j]}" aria-pressed="false">${x}</button>`).join("")}</div>`:`<div class="cell empty">—</div>`).join("")).join("");
-const pickCell=b=>{document.querySelectorAll("#mx .sp").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("#mx .cell").forEach(x=>x.classList.toggle("on",x.contains(b)));const n=b.dataset.s;$("def").style.setProperty("--c",b.closest(".cell").style.getPropertyValue("--c"));$("def").innerHTML=`<span class="ctx">${esc(b.dataset.ctx)}</span><b>${esc(n)}</b><p>${esc(DEF[n])}</p>`};
+const pickCell=b=>{document.querySelectorAll("#mx .sp").forEach(x=>x.setAttribute("aria-pressed",x===b));document.querySelectorAll("#mx .cell").forEach(x=>x.classList.toggle("on",x.contains(b)));const n=b.dataset.s;$("def").style.setProperty("--c",b.closest(".cell").style.getPropertyValue("--c"));const CNT={Semantic:220,Spatial:240,Rebind:220,Motion:180,Composition:240,Target:380,Manner:160,Sequence:180,Execution:50,Planning:50,Natural:50,Perturb:50},TT={Instruct:1100,Imitate:720,Iterate:200};const tr=b.dataset.ctx.split(" · ")[0],c=CNT[n],w=c/TT[tr]*100;
+$("def").innerHTML=`<span class="ctx">${esc(b.dataset.ctx)}</span><b>${esc(n)}</b><p>${esc(DEF[n])}</p><div class="st"><span class="n">${c}<small>tasks</small></span><span class="bar" style="--w:0%"><i></i></span><span class="shr">${Math.round(w)}% of ${tr} (${TT[tr].toLocaleString()} tasks)</span></div>`;requestAnimationFrame(()=>requestAnimationFrame(()=>{const x=$("def").querySelector(".bar");if(x)x.style.setProperty("--w",w+"%")}))};
 $("mx").addEventListener("click",e=>{const b=e.target.closest("button.sp");if(b)pickCell(b)});
 pickCell(document.querySelector("#mx button.sp"));
 
@@ -1608,6 +1697,87 @@ v.addEventListener("ratechange",()=>{});v.addEventListener("play",()=>{v.playbac
 new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis){if(!paused&&!cueUntil)v.play().catch(()=>{});if(!raf)raf=requestAnimationFrame(tick)}else v.pause()},{threshold:.35}).observe($("rwp"));
 const q0=+(location.search.match(/rwt=(\d+)/)||[0,0])[1];document.querySelectorAll(".rwt").forEach((x,j)=>x.setAttribute("aria-selected",j===q0));load(q0);
 const m=location.search.match(/rw=([\d.]+)/);if(m){paused=true;v.addEventListener("loadeddata",()=>{const t=+m[1];const i=T.segs.findIndex(s=>t>=s.a&&t<s.b);v.currentTime=t;if(i>=0){seg=i;drawSeg(T.segs[i]);setCap(i,false);RMr||0;ov.querySelectorAll(".rb,.rs,.ra,.rp").forEach(n=>n.style.opacity=1);chip.classList.add("live");if(/pip=1/.test(location.search)){$("rwpipi").src=T.cues[i];$("rwpipc").textContent=`CUE ${i+1} · first frame`;ov.classList.add("off");$("rwpip").classList.add("on");chip.classList.remove("live")}}},{once:true})}
+})();
+</script>
+<script>
+/* ---------- cue -> behavior rows ---------- */
+(()=>{const $=id=>document.getElementById(id),V="assets/videos/rows/";
+const T={tell:"var(--tell)",show:"var(--show)",try:"var(--try)"};
+const ROWS=[
+ {k:"tell",tag:"Instruct · Rebind",pf:"RoboCasa365",what:"Same mug, two destinations.",sep:"vs",
+  a:{l:"CUE A",t:"Put the mug in the cabinet.",v:"rc_rebind_mug_cabinet_to_drawer-cab.mp4",s:"4.3×"},
+  b:{l:"CUE B",t:"Put the mug in the drawer.",v:"rc_rebind_mug_cabinet_to_drawer-drawer.mp4",s:"3.6×"}},
+ {k:"tell",tag:"Instruct · Rebind",pf:"RoboCasa365",what:"The mug can go somewhere it never went in training.",sep:"vs",
+  a:{l:"CUE A",t:"Put the mug in the cabinet.",v:"rc_rebind_mug_coffee_to_cabinet-cab.mp4",s:"2.8×"},
+  b:{l:"CUE B",t:"Put the mug under the coffee machine dispenser.",v:"rc_rebind_mug_coffee_to_cabinet-coffee.mp4",s:"3.2×"}},
+ {k:"tell",tag:"Instruct · Spatial",pf:"RoboCasa365",what:"Three identical bowls; position decides which one.",sep:"vs",
+  a:{l:"CUE A",t:"Put the leftmost bowl in the cabinet.",v:"rc_spatial_three_bowls_middle-leftmost.mp4",s:"3.6×"},
+  b:{l:"CUE B",t:"Put the middle bowl in the cabinet.",v:"rc_spatial_three_bowls_middle-middle.mp4",s:"2.3×"}},
+ {k:"tell",tag:"Instruct · Semantic",pf:"RoboCasa365",what:"A word the policy never heard in training.",sep:"vs",
+  a:{l:"CUE A",t:"Put the apple in the cabinet.",v:"rc_semantic-lobster-apple.mp4",s:"1.7×"},
+  b:{l:"CUE B",t:"Put the lobster in the cabinet.",v:"rc_semantic-lobster-novel.mp4",s:"3.0×"}},
+ {k:"tell",tag:"Instruct · Motion",pf:"RoboCasa365",what:"The default motion fails; the cue says how to move.",sep:"·",
+  a:{l:"GRASP",t:"Pick up the sideways mug by its handle and put it in the cabinet.",v:"rc_motion_sideways_mug-A.mp4",s:"3.2×"},
+  b:{l:"PATH",t:"Move the bowl around the barrier and put it in the cabinet.",v:"rc_motion_cabinet_detour-A.mp4",s:"3.2×"}},
+ {k:"show",tag:"Imitate · Motion",pf:"RoboTwin 2.0",what:"A human-hand video, recorded in another layout, shows how.",sep:"→",
+  a:{l:"CUE",t:"Human hand lifts the bowl over the low wall.",v:"im_mot010_human.mp4",s:"1.5×"},
+  b:{l:"TASK",t:"Lift the bowl over the wall onto the plate, in the test layout.",v:"im_mot010_robot.mp4",s:"1.5×"}},
+ {k:"tell",tag:"Instruct · Visual primitives",pf:"Real · Astribot S1",what:"The same cue format carries over to a real robot.",sep:"→",
+  a:{l:"CUE",t:"Put the bowl into the microwave.",img:"assets/videos/real/i14_cue2.jpg"},
+  b:{l:"ROBOT",t:"Real episode, this sub-stage.",v:"../real/i14.mp4#t=7,17.5",s:"1×"}},
+];
+const cell=(c,x)=>`<figure class="cvc"><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption><div class="v">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<video muted loop playsinline preload="none" data-src="${V+x.v}"></video>`}${x.s?`<span class="spd">${x.s}</span>`:""}</div></figure>`;
+$("cvrows").innerHTML=ROWS.map(r=>`<div class="cvr" style="--c:${T[r.k]}"><div class="m"><span class="tag"><i></i>${r.tag}</span><span class="pf">${r.pf}</span><p class="what">${r.what}</p></div>${cell(r.k,r.a)}<span class="sep ${r.sep==="→"?"arrow":""}">${r.sep}</span>${cell(r.k,r.b)}</div>`).join("");
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px 0px"});
+document.querySelectorAll("#cvrows video").forEach(v=>{v.addEventListener("loadeddata",()=>{const m=v.dataset.src.match(/#t=([\d.]+),([\d.]+)/);if(m){v.currentTime=+m[1];v.ontimeupdate=()=>{if(v.currentTime>=+m[2]||v.currentTime<+m[1]-.5)v.currentTime=+m[1]}}});io.observe(v)});
+})();
+</script>
+<script>
+/* ---------- benchmark donut + embodiments ---------- */
+(()=>{const $=id=>document.getElementById(id),IMG="assets/images/robots/";
+const ARMS=[["franka","Franka Panda","7-DoF"],["piper","AgileX PiPER","6-DoF"],["kinova","Kinova Gen3","7-DoF"],["ur5e","UR5e","6-DoF"],["ur10e","UR10e","6-DoF"],["bimanual","Bimanual","RoboTwin · RoboDojo"],["mobile","Mobile","RoboCasa365",1],["gr1","Fourier GR-1","humanoid",1]];
+const HANDS=[["robotiq","Robotiq 2F-85","parallel"],["umi","UMI gripper","parallel"],["barrett","BarrettHand","3 fingers"],["dclaw","D'Claw","3 fingers"],["allegro","Allegro","4 fingers"],["leap","LEAP Hand","4 fingers"],["inspire","Inspire","5 fingers"],["ability","Ability Hand","5 fingers"],["schunk","Schunk SVH","5 fingers"],["sharpa","Sharpa Wave","5 fingers · 22 DoF"]];
+const fig=([k,n,d,t],i)=>`<figure class="rb${t?" tall":""}" style="transition-delay:${i*55}ms"><div class="im"><img src="${IMG+k}.png" alt="${n}" loading="lazy"></div><figcaption><b>${n}</b><small>${d}</small></figcaption></figure>`;
+$("barms").innerHTML=ARMS.map(fig).join("");
+$("bhands").innerHTML=HANDS.slice(0,6).map(fig).join("");$("bhands2").innerHTML=HANDS.slice(6).map((h,i)=>fig(h,i+6)).join("");
+// fix nesting: the hands grid closes and a 4-col grid follows
+const D=[["Instruct","var(--tell)","#4a78d6",[["Semantic",220],["Spatial",240],["Rebind",220],["Motion",180],["Composition",240,"Comp."]]],
+ ["Imitate","var(--show)","#3f9e8f",[["Target",380],["Manner",160],["Sequence",180]]],
+ ["Iterate","var(--try)","#e0913f",[["Perturb",50,"Pert."],["Natural",50,"Nat."],["Planning",50,"Plan."],["Execution",50,"Exec."]]]];
+const TOT=D.reduce((a,t)=>a+t[3].reduce((x,y)=>x+y[1],0),0);
+const START=-72, R0=64,R1=122,R2=126,R3=196;
+const pol=(r,a)=>{const t=(a-90)*Math.PI/180;return[r*Math.cos(t),r*Math.sin(t)]};
+const arc=(r0,r1,a0,a1)=>{if(a1-a0<.01)return"";const L=a1-a0>180?1:0,[x0,y0]=pol(r1,a0),[x1,y1]=pol(r1,a1),[x2,y2]=pol(r0,a1),[x3,y3]=pol(r0,a0);
+  return`M${x0.toFixed(2)} ${y0.toFixed(2)}A${r1} ${r1} 0 ${L} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}L${x2.toFixed(2)} ${y2.toFixed(2)}A${r0} ${r0} 0 ${L} 0 ${x3.toFixed(2)} ${y3.toFixed(2)}Z`};
+const mix=(hex,w)=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,f=c=>Math.round(c+(255-c)*w);return`rgb(${f(r)},${f(g)},${f(b)})`};
+const segs=[];let a=START;
+D.forEach(([tn,cv,hex,sp])=>{const ta=a;sp.forEach(([n,v,ab],j)=>{const da=v/TOT*360;segs.push({ring:1,track:tn,name:n,ab:ab||n,v,a0:a,a1:a+da,fill:mix(hex,.18+j*.13),hex});a+=da});segs.push({ring:0,track:tn,name:tn,v:sp.reduce((x,y)=>x+y[1],0),a0:ta,a1:a,fill:hex,hex})});
+const svg=$("donut");
+svg.innerHTML=segs.map((g,i)=>`<g class="seg" data-i="${i}" data-track="${g.track}" data-name="${g.name}"><path fill="${g.fill}"/></g>`).join("")+
+ segs.map((g,i)=>{const m=(g.a0+g.a1)/2,r=g.ring?(R2+R3)/2:(R0+R1)/2+4,[x,y]=pol(r,m),narrow=(g.a1-g.a0)<14;
+  if(!g.ring)return`<text class="lb tl" data-i="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" opacity="0"><tspan x="${x.toFixed(1)}" dy="-.55em">${g.name}</tspan><tspan x="${x.toFixed(1)}" dy="1.2em" class="n">${g.v.toLocaleString()}</tspan></text>`;
+  if(narrow){const mm=((m%360)+360)%360,r2=mm<180?mm-90:mm-270;return`<text class="lb" data-i="${i}" x="0" y="0" opacity="0" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(r2).toFixed(1)})" style="font-size:10.5px">${g.ab} ${g.v}</text>`}
+  return`<text class="lb" data-i="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" opacity="0"><tspan x="${x.toFixed(1)}" dy="-.5em">${g.ab}</tspan><tspan x="${x.toFixed(1)}" dy="1.2em" class="n">${g.v}</tspan></text>`}).join("")+
+ `<text class="ctr" id="dctr" x="0" y="-8">0</text><text class="ctl" id="dctl" x="0" y="26">tasks</text>`;
+const paths=[...svg.querySelectorAll("g.seg path")],labels=[...svg.querySelectorAll("text.lb")];
+const draw=p=>{const sweep=START+360*p;segs.forEach((g,i)=>{const q=g.ring?Math.max(0,Math.min(1,(p-.12)/.88)):p,S=START+360*q;paths[i].setAttribute("d",arc(g.ring?R2:R0,g.ring?R3:R1,g.a0,Math.min(g.a1,S)))})};
+draw(0);
+const ctr=$("dctr"),ctl=$("dctl");let shown=false;
+const setCenter=(n,l,c)=>{ctr.textContent=n.toLocaleString();ctl.textContent=l;ctr.style.fill=c||"";};
+const run=()=>{if(shown)return;shown=true;$("bstage").classList.add("in");const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,T0=performance.now(),DUR=RM?1:1500;
+  const f=now=>{const k=Math.min(1,(now-T0)/DUR),e=1-Math.pow(1-k,3);draw(e);ctr.textContent=Math.round(TOT*e).toLocaleString();
+    labels.forEach(l=>{const g=segs[+l.dataset.i];const end=(g.a1-START)/360;l.setAttribute("opacity",e>=end*.98?1:0)});
+    if(k<1)requestAnimationFrame(f);else{labels.forEach(l=>l.setAttribute("opacity",1));setCenter(TOT,"tasks")}};requestAnimationFrame(f)};
+new IntersectionObserver(([e],o)=>{if(e.isIntersecting){run();o.disconnect()}},{threshold:.3}).observe($("bstage"));
+// hover + link with capability map
+const gs=[...svg.querySelectorAll("g.seg")];
+const hi=(idx)=>{gs.forEach((g,i)=>{const s=segs[i],on=idx==null||i===idx||(segs[idx].ring===0?s.track===segs[idx].track:(s.ring===0&&s.track===segs[idx].track));g.classList.toggle("dim",!on);g.classList.toggle("hot",idx!=null&&i===idx);
+  const m=(s.a0+s.a1)/2,[dx,dy]=pol(idx!=null&&i===idx?7:0,m);g.style.transform=`translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px)`});
+  if(idx==null){if(shown)setCenter(TOT,"tasks");return}const s=segs[idx];setCenter(s.v,s.ring?`${s.track} · ${s.name}`:`${s.name} tasks`,s.hex)};
+gs.forEach((g,i)=>{g.addEventListener("mouseenter",()=>hi(i));g.addEventListener("mouseleave",()=>hi(null));
+  g.addEventListener("click",()=>{const s=segs[i],name=s.ring?s.name:D.find(d=>d[0]===s.track)[3][0][0];const b=document.querySelector(`#mx button.sp[data-s="${name}"]`);if(b)b.click()})});
+document.getElementById("mx").addEventListener("mouseover",e=>{const b=e.target.closest("button.sp");if(!b)return;const i=segs.findIndex(s=>s.ring&&s.name===b.dataset.s);if(i>=0)hi(i)});
+document.getElementById("mx").addEventListener("mouseleave",()=>hi(null));
 })();
 </script>
 </body>
