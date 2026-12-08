@@ -638,6 +638,13 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 #demo .dest div{background:#fff;border-color:var(--crl);color:var(--crm)}
 #demo .dest b{color:var(--ink)}
 #demo .dest .on{background:color-mix(in srgb,var(--c) 9%,#fff)}
+
+#demo .rig{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+#demo .stage{min-height:0}
+#scene .steam path{animation:steam 2.8s ease-in-out infinite;stroke-dasharray:22;stroke-dashoffset:22}
+#scene .steam path+path{animation-delay:1.2s}
+@keyframes steam{0%{stroke-dashoffset:22;opacity:0;transform:translateY(4px)}35%{opacity:1}100%{stroke-dashoffset:-22;opacity:0;transform:translateY(-6px)}}
+@media(prefers-reduced-motion:reduce){#scene .steam path{animation:none;stroke-dasharray:none;opacity:.5}}
 </style>
 </head>
 <body>
@@ -732,8 +739,21 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
   <div class="cbar"><div class="tracks" id="tracks" role="tablist" aria-label="Track"></div><div class="subs" id="subs" role="group" aria-label="Cue"></div></div>
   <div class="rig">
     <div class="stage" id="stage">
-      <svg id="scene" viewBox="-10 -64 820 478" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A robot arm moves a mug either to the cabinet, its trained habit, or to the drawer the cue asks for">
+      <svg id="scene" viewBox="-10 -74 820 488" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A robot arm moves a mug either to the cabinet, its trained habit, or to the drawer the cue asks for">
         <defs>
+          <linearGradient id="lkG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".38" stop-color="#f4f5f7"/><stop offset=".78" stop-color="#d6dae1"/><stop offset="1" stop-color="#aeb4bf"/></linearGradient>
+          <linearGradient id="lkS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+          <radialGradient id="jtW" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#eceef2"/><stop offset="1" stop-color="#b3b9c4"/></radialGradient>
+          <radialGradient id="jtD" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#5b616d"/><stop offset=".7" stop-color="#2a2e36"/><stop offset="1" stop-color="#16181d"/></radialGradient>
+          <linearGradient id="hdG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e6e9ee"/><stop offset=".35" stop-color="#ffffff"/><stop offset="1" stop-color="#b9bfca"/></linearGradient>
+          <linearGradient id="fgG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a4f59"/><stop offset=".45" stop-color="#2d3139"/><stop offset="1" stop-color="#1a1c21"/></linearGradient>
+          <linearGradient id="colG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b9bdc6"/><stop offset=".3" stop-color="#eef0f3"/><stop offset=".55" stop-color="#dfe2e7"/><stop offset="1" stop-color="#9aa0ac"/></linearGradient>
+          <linearGradient id="mugB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#a94e2f"/><stop offset=".22" stop-color="#d77b53"/><stop offset=".42" stop-color="#e8946b"/><stop offset=".7" stop-color="#cc6c45"/><stop offset="1" stop-color="#8f3f25"/></linearGradient>
+          <linearGradient id="mugH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c86a44"/><stop offset="1" stop-color="#8f3f25"/></linearGradient>
+          <radialGradient id="cofG" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="#6b4127"/><stop offset="1" stop-color="#2e1a0e"/></radialGradient>
+          <linearGradient id="potG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9d2c4"/><stop offset=".4" stop-color="#f6f2ea"/><stop offset="1" stop-color="#b8ae9c"/></linearGradient>
+          <linearGradient id="lfG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9cc49a"/><stop offset="1" stop-color="#4f8a5b"/></linearGradient>
+          
           <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f3ea"/><stop offset="1" stop-color="#efe6d7"/></linearGradient>
           <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dccb"/><stop offset="1" stop-color="#d8ccb7"/></linearGradient>
           <linearGradient id="metalW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfe"/><stop offset=".42" stop-color="#e2e7ef"/><stop offset=".8" stop-color="#b4bdcd"/><stop offset="1" stop-color="#8d98ad"/></linearGradient>
@@ -796,6 +816,20 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
         <rect x="340" y="263" width="432" height="7" fill="#5b4a32" opacity=".12"/>
         <rect x="328" y="248" width="452" height="15" rx="2" fill="url(#wood)"/>
         <path d="M329 248.6H779" stroke="#f0cfa4" stroke-opacity=".7"/>
+        <g aria-hidden="true">
+<g transform="translate(736 249) scale(.5) translate(-736 -249)">
+          <ellipse cx="736" cy="249" rx="17" ry="2.6" fill="url(#shadowR)"/>
+          <path d="M722 218 L750 218 L746 246 Q745 249 742 249 L730 249 Q727 249 726 246Z" fill="url(#potG)"/>
+          <rect x="720" y="214" width="32" height="6" rx="2" fill="#e9e2d4"/>
+          <path d="M736 214 C733 196 720 186 708 184 C716 196 724 206 734 214Z" fill="url(#lfG)"/>
+          <path d="M737 214 C740 192 752 180 766 178 C758 192 748 204 739 214Z" fill="url(#lfG)"/>
+          <path d="M736 214 C735 190 738 172 744 160 C746 178 742 198 737 214Z" fill="#6fa173"/>
+          <path d="M735 214 C726 200 722 190 724 176 C731 188 734 200 736 214Z" fill="#86b588"/>
+                    </g>
+<rect x="600" y="230" width="62" height="18" rx="3" fill="#e9dfcd"/><rect x="600" y="230" width="62" height="3" rx="1.5" fill="#fbf6ee"/>
+          <circle cx="618" cy="225" r="7.5" fill="#e0a14a"/><circle cx="632" cy="224" r="7" fill="#c9503c"/><circle cx="645" cy="226" r="6.5" fill="#e6c34a"/>
+          <ellipse cx="615" cy="222" rx="2.2" ry="1.4" fill="#fff" opacity=".45"/><ellipse cx="629" cy="221" rx="2" ry="1.3" fill="#fff" opacity=".45"/>
+        </g>
         <text x="270" y="384" text-anchor="middle" fill="#9a8c74" font-size="15" font-weight="600" style="stroke:none">Drawer</text>
 
         <path d="M450 205 C 470 110, 590 95, 640 140" fill="none" stroke="#b5a98f" stroke-width="2.5" stroke-dasharray="6 7" marker-end="url(#ahg)"/>
@@ -808,37 +842,79 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 
         <!-- mug -->
         <g id="mug">
-          <ellipse id="mugsh" cx="1" cy="1" rx="22" ry="4" fill="url(#shadowR)"/>
-          <path d="M17 -31 C33 -31 33 -9 15 -9" fill="none" stroke="#aab4c6" stroke-width="7" stroke-linecap="round"/>
-          <path d="M17 -31 C30 -31 30 -11 15 -11" fill="none" stroke="#eef1f7" stroke-width="3" stroke-linecap="round"/>
-          <path d="M-18 -40 L18 -40 L15 -2 Q15 0 13 0 L-13 0 Q-15 0 -15 -2Z" fill="url(#mugG)"/>
-          <rect x="-17" y="-27" width="34" height="6" fill="#3a5cff" opacity=".85"/>
-          <ellipse cx="0" cy="-40" rx="18" ry="4.2" fill="#dfe4ee"/>
-          <ellipse cx="0" cy="-39.4" rx="14.5" ry="3" fill="#7d889e"/>
+          <ellipse id="mugsh" cx="1" cy="1" rx="21" ry="3.6" fill="url(#shadowR)"/>
+          <g class="steam" fill="none" stroke="#b9ab93" stroke-width="2" stroke-linecap="round" opacity=".55">
+            <path d="M-6 -48 c-5 -6 5 -10 0 -17"/><path d="M5 -50 c-5 -6 5 -10 0 -17"/>
+          </g>
+          <path d="M16 -33 C34 -33 35 -8 14 -8" fill="none" stroke="url(#mugH)" stroke-width="7" stroke-linecap="round"/>
+          <path d="M16.5 -30 C29 -30 30 -11 15 -11" fill="none" stroke="#f0a582" stroke-width="1.6" stroke-linecap="round" opacity=".7"/>
+          <path d="M-17.5 -40 L17.5 -40 L15.6 -3 Q15.4 0 12.4 0 L-12.4 0 Q-15.4 0 -15.6 -3Z" fill="url(#mugB)"/>
+          <path d="M-16.3 -6 L16.3 -6 L15.6 -3 Q15.4 0 12.4 0 L-12.4 0 Q-15.4 0 -15.6 -3Z" fill="#f3ece0"/>
+          <path d="M-16.3 -6 L16.3 -6" stroke="#7b3620" stroke-opacity=".35" stroke-width="1"/>
+          <path d="M-10.5 -36 Q-11.5 -22 -10 -9" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <ellipse cx="0" cy="-40" rx="17.5" ry="4.2" fill="#f3ece0"/>
+          <ellipse cx="0" cy="-39.6" rx="15" ry="3.1" fill="url(#cofG)"/>
+          <ellipse cx="-4" cy="-40.2" rx="5" ry="1" fill="#a0715a" opacity=".55"/>
         </g>
         <text id="slip" x="0" y="0" text-anchor="middle" fill="#d9483b" font-size="15" font-weight="700" opacity="0" style="stroke:none">slipped</text>
 
-        <!-- robot -->
-        <ellipse cx="180" cy="401" rx="70" ry="8" fill="url(#shadowR)"/>
-        <rect x="136" y="386" width="88" height="14" rx="3" fill="#6f7686"/>
-        <circle cx="146" cy="393" r="2.5" fill="#8d98ad"/><circle cx="214" cy="393" r="2.5" fill="#8d98ad"/>
-        <rect x="154" y="252" width="52" height="136" fill="url(#ped)"/>
-        <rect x="146" y="242" width="68" height="12" rx="3" fill="#8b92a2"/>
-        <rect x="146" y="242" width="68" height="3" rx="1.5" fill="#c3c8d2"/>
-        <path d="M206 360 C 236 340, 232 270, 200 232" fill="none" stroke="#4a5060" stroke-width="5" stroke-linecap="round"/>
-        <rect x="156" y="206" width="48" height="38" rx="10" fill="url(#metalH)"/>
-        <rect x="156" y="230" width="48" height="5" fill="#6f7686"/>
-        <g id="ua"><rect x="-22" y="-18" width="297" height="36" rx="18" fill="url(#metalW)"/><rect x="70" y="-18" width="120" height="3" fill="#fff" opacity=".7"/><rect x="40" y="9" width="180" height="2" fill="#000" opacity=".07"/></g>
-        <g transform="translate(180 222)"><circle r="27" fill="url(#jointR)"/><circle r="17" fill="url(#capR)"/><circle r="17" fill="none" stroke="#9aa5ba" stroke-width="2"/><circle r="6" fill="#c9d0dd"/></g>
-        <g id="fa"><rect x="-17" y="-15" width="274" height="30" rx="15" fill="url(#metalW)"/><rect x="60" y="-15" width="110" height="3" fill="#fff" opacity=".7"/><rect x="196" y="-15" width="10" height="30" fill="#2b3452"/></g>
-        <g id="je"><circle r="22" fill="url(#jointR)"/><circle r="13" fill="url(#capR)"/><circle r="13" fill="none" stroke="#9aa5ba" stroke-width="2"/><circle r="4.5" fill="#c9d0dd"/></g>
-        <g id="wr"><rect x="-12" y="0" width="24" height="26" rx="6" fill="url(#metalH)"/><circle r="17" fill="url(#jointR)"/><circle r="9" fill="url(#capR)"/><rect x="-17" y="24" width="34" height="5" rx="2" fill="#4a5675"/></g>
+        <!-- robot (Franka-style, side view) -->
+        <ellipse cx="205" cy="401" rx="58" ry="6" fill="url(#shadowR)"/>
+        <!-- stand -->
+        <path d="M162 400 L166 389 Q167 386 171 386 L239 386 Q243 386 244 389 L248 400Z" fill="#4b505a"/>
+        <path d="M166 389 L244 389" stroke="#8a909b" stroke-width="1.2"/>
+        <circle cx="176" cy="394" r="2" fill="#aeb4be"/><circle cx="234" cy="394" r="2" fill="#aeb4be"/>
+        <rect x="187" y="302" width="36" height="85" fill="url(#colG)"/>
+        <rect x="187" y="302" width="36" height="6" fill="#000" opacity=".1"/>
+        <rect x="174" y="294" width="62" height="9" rx="2.5" fill="#6c727e"/><rect x="174" y="294" width="62" height="2" rx="1" fill="#b7bdc6"/>
+        <path d="M223 378c22-10 24-58 6-90" fill="none" stroke="#2c3038" stroke-width="4" stroke-linecap="round"/>
+        <!-- link 0: base with status light ring -->
+        <path d="M177 294 L181 262 Q183 249 205 248 Q227 249 229 262 L233 294Z" fill="url(#hdG)"/>
+        <path d="M180 285 L230 285" stroke="#7cc8ff" stroke-width="3" stroke-linecap="round"/>
+        <path d="M180 285 L230 285" stroke="#7cc8ff" stroke-width="7" stroke-linecap="round" opacity=".18"/>
+        <circle cx="219" cy="268" r="2" fill="#2c3038"/>
+        <!-- link 1: shoulder housing -->
+        <rect x="184" y="204" width="42" height="52" rx="16" fill="url(#hdG)"/>
+        <path d="M188 250 L222 250" stroke="#2c3038" stroke-width="3.2" stroke-linecap="round"/>
+        <!-- upper arm -->
+        <g id="ua">
+          <path d="M0 -21 L240 -17 A17 17 0 0 1 240 17 L0 21 A21 21 0 0 1 0 -21Z" fill="url(#lkG)"/>
+          <path d="M18 -19.4 L224 -15.9 L224 -11.4 L18 -14.2Z" fill="url(#lkS)" opacity=".9"/>
+          <path d="M26 13 L222 10.6" stroke="#8d94a1" stroke-opacity=".35" stroke-width="1"/>
+          <path d="M30 -20.5 Q22 0 30 20.5" fill="none" stroke="#9aa1ad" stroke-opacity=".5" stroke-width="1.2"/>
+          <path d="M206 -17.4 Q214 0 206 17.4" fill="none" stroke="#9aa1ad" stroke-opacity=".5" stroke-width="1.2"/>
+        </g>
+        <g transform="translate(205 196)">
+          <circle r="27" fill="url(#jtW)"/><circle r="27" fill="none" stroke="#a2a9b5" stroke-width="1"/>
+          <circle r="16.5" fill="url(#jtD)"/><circle r="16.5" fill="none" stroke="#e8ebf0" stroke-opacity=".9" stroke-width="1.3"/>
+          <circle r="5.5" fill="#c9ced6"/><circle r="5.5" fill="none" stroke="#6b717d" stroke-width=".8"/>
+        </g>
+        <!-- forearm -->
+        <g id="fa">
+          <path d="M0 -17 L228 -13 A13 13 0 0 1 228 13 L0 17 A17 17 0 0 1 0 -17Z" fill="url(#lkG)"/>
+          <path d="M16 -15.6 L214 -12.2 L214 -8.4 L16 -11Z" fill="url(#lkS)" opacity=".9"/>
+          <path d="M22 10.4 L212 8.2" stroke="#8d94a1" stroke-opacity=".35" stroke-width="1"/>
+          <path d="M26 -16.5 Q19 0 26 16.5" fill="none" stroke="#9aa1ad" stroke-opacity=".5" stroke-width="1.2"/>
+          <path d="M196 -13.6 Q203 0 196 13.6" fill="none" stroke="#9aa1ad" stroke-opacity=".5" stroke-width="1.2"/>
+        </g>
+        <g id="je">
+          <circle r="23" fill="url(#jtW)"/><circle r="23" fill="none" stroke="#a2a9b5" stroke-width="1"/>
+          <circle r="13.5" fill="url(#jtD)"/><circle r="13.5" fill="none" stroke="#e8ebf0" stroke-opacity=".9" stroke-width="1.2"/>
+          <circle r="4.4" fill="#c9ced6"/>
+        </g>
+        <g id="wr">
+          <rect x="-12" y="2" width="24" height="23" rx="5" fill="url(#hdG)"/>
+          <circle r="17" fill="url(#jtW)"/><circle r="17" fill="none" stroke="#a2a9b5" stroke-width="1"/>
+          <circle r="9.5" fill="url(#jtD)"/><circle r="3.2" fill="#c9ced6"/>
+          <rect x="-14" y="22" width="28" height="7" rx="2" fill="#2c3038"/><rect x="-14" y="22" width="28" height="1.6" rx=".8" fill="#6b717d"/>
+        </g>
         <g id="gr">
-          <rect x="-28" y="-30" width="56" height="13" rx="4" fill="#4f5666"/>
-          <rect x="-28" y="-30" width="56" height="3" rx="1.5" fill="#8b92a2"/>
-          <rect x="-22" y="-19" width="44" height="3" fill="#151b2c"/>
-          <g id="g1"><rect x="-5" y="-19" width="10" height="27" rx="2.5" fill="url(#metalH)"/><rect x="2" y="-8" width="3" height="15" rx="1" fill="#1a2135"/></g>
-          <g id="g2"><rect x="-5" y="-19" width="10" height="27" rx="2.5" fill="url(#metalH)"/><rect x="-5" y="-8" width="3" height="15" rx="1" fill="#1a2135"/></g>
+          <path d="M-33 -23 Q-33 -31 -25 -31 L25 -31 Q33 -31 33 -23 L31 -16 L-31 -16Z" fill="url(#hdG)"/>
+          <path d="M-28 -29.4 L28 -29.4" stroke="#fff" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M-31 -16 L31 -16" stroke="#8d94a1" stroke-width="1"/>
+          <rect x="-26" y="-16" width="52" height="3.5" rx="1" fill="#2c3038"/>
+          <g id="g1"><path d="M-5 -15 L5 -15 L5 4 Q5 8.5 0 9 Q-5 8.5 -5 4Z" fill="url(#fgG)"/><rect x="1.8" y="-4" width="2.8" height="11" rx="1.2" fill="#8a909b"/></g>
+          <g id="g2"><path d="M-5 -15 L5 -15 L5 4 Q5 8.5 0 9 Q-5 8.5 -5 4Z" fill="url(#fgG)"/><rect x="-4.6" y="-4" width="2.8" height="11" rx="1.2" fill="#8a909b"/></g>
         </g>
       </svg>
       <div class="verdict" id="verdict"></div>
@@ -1028,7 +1104,7 @@ const LINKS=[["Paper","#","paper"],["Data","#","hf"],["GitHub","#","git"],["Mode
 $("links").innerHTML=LINKS.map(([l,u,i])=>`<a class="btn" href="${u}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</svg>${l}</a>`).join("");
 
 /* ---------- hero rig ---------- */
-const S=[180,222],L1=255,L2=240,HOME=[330,170];
+const S=[205,196],L1=240,L2=228,HOME=[330,170];
 const TRK=[
  {id:"orig",name:"Original task",c:"var(--habit)",subs:[{m:"orig",name:"Training instruction"}]},
  {id:"tell",name:"Instruct",c:"var(--tell)",subs:[{m:"tell",name:"Language"},{m:"marks",name:"Visual primitives"}]},
@@ -1042,16 +1118,46 @@ function renderTracks(){
   $("subs").innerHTML=T.subs.map(x=>`<button type="button" class="sb" data-m="${x.m}" aria-pressed="${x.m===mode}">${x.name}</button>`).join("");
 }
 renderTracks();
-const DEMO=`<svg viewBox="0 0 220 100" style="width:100%;max-width:280px;display:block;margin-top:8px;border-radius:8px;background:#f3ece0" aria-label="Human-hand demonstration recorded in a different layout: the hand carries the mug from the counter into the open drawer on the left">
-<rect x="74" y="62" width="146" height="38" fill="#e3d9c7"/><rect x="70" y="56" width="150" height="7" rx="1.5" fill="#b8895a"/>
-<rect x="24" y="66" width="52" height="22" fill="#9a7550"/><rect x="24" y="66" width="52" height="5" fill="#000" opacity=".25"/><rect x="20" y="62" width="6" height="30" rx="1.5" fill="#d9cfbd"/><rect x="15" y="70" width="4" height="13" rx="2" fill="#c4ccdb"/>
-<text x="48" y="99" text-anchor="middle" fill="#9a8c74" font-size="9" style="stroke:none">drawer</text>
-<ellipse cx="128" cy="53" rx="13" ry="3.5" fill="#b9c8be"/><path d="M115 53q13 9 26 0" fill="#9fb3a6"/>
-<g><path d="M6-27c3-10 14-22 30-30" stroke="#d9a47f" stroke-width="10" stroke-linecap="round" fill="none"/>
-<path d="M-8-18 8-18 7 0-7 0z" fill="#eef1f7"/><rect x="-8" y="-13" width="16" height="3" fill="#3a5cff" opacity=".85"/>
-<ellipse cx="3" cy="-21" rx="10" ry="8" fill="#e8b996"/><path d="M-6-16c-2 4-2 8 0 11M-2-15c-1 4-1 8 1 11M2-15c0 4 0 8 1 10" stroke="#d29c78" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-<animateMotion dur="3.6s" repeatCount="indefinite" path="M196 56 C 170 6, 70 6, 50 86" keyPoints="0;0;1;1" keyTimes="0;.15;.72;1" calcMode="linear"/></g>
-<text x="8" y="15" fill="#8a7f6e" font-size="10.5" style="stroke:none">demo · different layout · human hand</text></svg>`;
+const DEMO=`<svg viewBox="0 0 220 110" style="width:100%;max-width:300px;display:block;margin-top:8px;border-radius:10px;border:1px solid #e6dccb" aria-label="Human-hand demonstration recorded in a different layout: a hand carries the mug from the counter into the open drawer on the left">
+<defs>
+<linearGradient id="hdWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#ece2d1"/></linearGradient>
+<linearGradient id="hdSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0c4a2"/><stop offset=".55" stop-color="#dfa47d"/><stop offset="1" stop-color="#c3845e"/></linearGradient>
+<linearGradient id="hdSleeve" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7d95b3"/><stop offset=".5" stop-color="#5f7899"/><stop offset="1" stop-color="#465d7c"/></linearGradient>
+<linearGradient id="hdBowl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8fa898"/><stop offset=".4" stop-color="#c2d2c6"/><stop offset="1" stop-color="#7f9888"/></linearGradient>
+<linearGradient id="hdWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d1a676"/><stop offset="1" stop-color="#9c7148"/></linearGradient>
+<radialGradient id="hdSh"><stop offset="0" stop-color="#5b4a32" stop-opacity=".3"/><stop offset="1" stop-color="#5b4a32" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="220" height="110" fill="url(#hdWall)"/>
+<rect x="0" y="100" width="220" height="10" fill="#dccfba"/>
+<rect x="80" y="70" width="140" height="31" fill="#e8dfcf"/><rect x="88" y="76" width="124" height="20" rx="1.5" fill="none" stroke="#8a7550" stroke-opacity=".14"/>
+<rect x="76" y="63" width="144" height="7.5" rx="1.5" fill="url(#hdWood)"/><path d="M77 63.6H219" stroke="#f0cfa4" stroke-opacity=".8"/>
+<rect x="22" y="74" width="58" height="19" fill="#b48a5e"/><rect x="22" y="74" width="58" height="5" fill="#5b4a32" opacity=".28"/>
+<rect x="17" y="70" width="7" height="29" rx="1.5" fill="#efe7da"/><rect x="17" y="70" width="2" height="29" rx="1" fill="#fff"/>
+<rect x="12" y="79" width="3.5" height="11" rx="1.7" fill="#b7bdc6"/>
+<ellipse cx="146" cy="63" rx="16" ry="2" fill="url(#hdSh)"/>
+<path d="M130 54 Q131 63 146 63 Q161 63 162 54Z" fill="url(#hdBowl)"/><ellipse cx="146" cy="54" rx="16" ry="2.6" fill="#dfe7e1"/><ellipse cx="146" cy="54.3" rx="13" ry="1.7" fill="#a9bcae"/>
+<g>
+<ellipse cx="0" cy=".6" rx="8.5" ry="1.4" fill="url(#hdSh)"/>
+<path d="M7.6 -14.5 C15.5 -14.5 15.5 -3.5 6.8 -3.5" fill="none" stroke="url(#mugH)" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M-8 -18 L8 -18 L7.1 -1.3 Q7 0 5.6 0 L-5.6 0 Q-7 0 -7.1 -1.3Z" fill="url(#mugB)"/>
+<path d="M-7.4 -2.8 L7.4 -2.8 L7.1 -1.3 Q7 0 5.6 0 L-5.6 0 Q-7 0 -7.1 -1.3Z" fill="#f3ece0"/>
+<path d="M-4.6 -16 Q-5.2 -9 -4.4 -4" stroke="#fff" stroke-opacity=".4" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+<ellipse cx="0" cy="-18" rx="8" ry="1.9" fill="#f3ece0"/><ellipse cx="0" cy="-17.8" rx="6.8" ry="1.4" fill="url(#cofG)"/>
+<path d="M40 -76 L13 -35" stroke="url(#hdSleeve)" stroke-width="13" stroke-linecap="round"/>
+<path d="M17.6 -41.8 L11.2 -32.4" stroke="#3f5470" stroke-width="12.6" opacity=".9"/>
+<path d="M11 -32 Q8 -28 5 -25" stroke="url(#hdSkin)" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+<g fill="none" stroke-linecap="round">
+<path d="M8.4 -22 Q10.4 -18.5 9.6 -15.2" stroke="#b97a55" stroke-width="4"/><path d="M8.4 -22 Q10.4 -18.5 9.6 -15.2" stroke="url(#hdSkin)" stroke-width="3.1"/>
+<path d="M-6.4 -23 Q-10.4 -19.5 -9.8 -12.5 Q-9.6 -10.4 -8.6 -9.4" stroke="#a96d4a" stroke-width="3.6" opacity=".8"/>
+<path d="M-7.6 -22.4 Q-11.4 -18.6 -10.4 -11.2 Q-10.1 -9.3 -9.1 -8.2" stroke="#b97a55" stroke-width="4"/><path d="M-7.6 -22.4 Q-11.4 -18.6 -10.4 -11.2 Q-10.1 -9.3 -9.1 -8.2" stroke="url(#hdSkin)" stroke-width="3.1"/>
+</g>
+<path d="M-9.6 -20.8 Q-9.6 -29.6 1.4 -29.8 Q10.8 -29.4 10.8 -21.4 Q10.2 -18.9 6.4 -19.3 L-6 -19.3 Q-9.4 -18.9 -9.6 -20.8Z" fill="url(#hdSkin)"/><path d="M-9.2 -21.6 Q-8.6 -23.4 -6.6 -23.6 M-4.8 -19.6 Q-4 -21.8 -1.6 -21.8" stroke="#c3845e" stroke-width=".8" fill="none" opacity=".7"/>
+<path d="M-6.8 -24.6 Q-2 -26.4 3 -26" stroke="#f6d5bd" stroke-width=".9" fill="none" stroke-linecap="round" opacity=".9"/>
+<path d="M-6.2 -20.4 Q0 -21.2 6.4 -20.4" stroke="#b97a55" stroke-width=".7" fill="none" opacity=".6"/>
+<animateMotion dur="3.8s" repeatCount="indefinite" path="M190 63 C 168 18, 74 22, 52 92" keyPoints="0;0;1;1" keyTimes="0;.16;.74;1" calcMode="spline" keySplines="0 0 1 1;.45 0 .3 1;0 0 1 1"/></g>
+<g transform="translate(7 7)"><rect width="74" height="14" rx="7" fill="#fff" fill-opacity=".85" stroke="#e6dccb"/><circle cx="9" cy="7" r="2.6" fill="#e5484d"><animate attributeName="opacity" values="1;.25;1" dur="1.4s" repeatCount="indefinite"/></circle><text x="16" y="10" fill="#6b6152" font-size="7.6" font-weight="600" style="stroke:none;letter-spacing:.04em">HUMAN DEMO</text></g>
+<text x="214" y="91" text-anchor="end" fill="#9a8c74" font-size="7.2" style="stroke:none">different layout</text>
+<text x="51" y="107.5" text-anchor="middle" fill="#9a8c74" font-size="7.2" style="stroke:none">drawer</text></svg>`;
 const CUE={
  orig:()=>`<q>Put the mug in the cabinet.</q><div class="n">The original task. Its training data always ends in the cabinet.</div>`,
  tell:()=>`<q>Put the mug in the drawer.</q><div class="n">A pairing training never showed (Rebind). Only the instruction changed.</div>`,
