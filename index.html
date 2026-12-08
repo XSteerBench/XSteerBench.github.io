@@ -121,7 +121,7 @@ button{font:inherit;color:inherit}
 .eyebrow span{color:var(--ink)}
 .eyebrow:after{content:"";flex:1;max-width:120px;height:1px;background:var(--line)}
 .band.tight{padding-top:clamp(28px,3.5vw,52px)}
-#cues{padding-bottom:clamp(12px,1.6vw,24px)}#demo{padding-top:clamp(12px,1.6vw,24px)}
+#cues{padding-bottom:clamp(12px,1.6vw,24px)}
 .band+.band.tight{border-top:0}
 .rigbox{background:radial-gradient(70% 60% at 85% 0%,#1d2b66 0%,transparent 60%),#0a0f1d;color:#e8ecf4;border-radius:24px;padding:clamp(12px,1.6vw,20px)}
 .ph{display:grid;place-items:center;min-height:300px;border:1.5px dashed var(--line);border-radius:20px;background:var(--panel);color:var(--mute);font-weight:600}
@@ -615,6 +615,29 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 .mxrow .mx .r{font-size:17px}
 .mxrow .cell{min-height:68px;padding:8px;font-size:16px;border-radius:12px}
 .mxrow .cell .sp{font-size:15.5px;padding:7px 10px}
+
+/* demo · warm light theme */
+#demo{--cr:#f4eee3;--cr2:#fbf8f2;--crl:#e6dccb;--crm:#8a7f6e}
+#demo .rigbox{background:var(--cr);color:var(--ink);border:1px solid var(--crl);box-shadow:0 1px 0 #fff inset}
+#demo .tracks{background:var(--cr2);border-color:var(--crl)}
+#demo .tk{color:var(--crm)}#demo .tk:hover{color:var(--ink)}
+#demo .tk[aria-selected=true]{background:color-mix(in srgb,var(--c) 13%,#fff);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+#demo .tk[aria-selected=true] i{box-shadow:none}
+#demo .sb{border-color:var(--crl);color:var(--crm);background:var(--cr2)}
+#demo .sb:hover{color:var(--ink);border-color:color-mix(in srgb,var(--c) 50%,var(--crl))}
+#demo .sb[aria-pressed=true]{color:var(--ink);border-color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff)}
+#demo .stage{background:var(--cr2);border-color:var(--crl)}
+#demo .verdict{background:#fffdf9ee;border-color:var(--crl);box-shadow:0 4px 14px rgba(91,74,50,.08)}
+#demo .verdict.ok{color:#1d8a5f;border-color:#a9dcc5}#demo .verdict.no{color:#c93b30;border-color:#f0c2bb}
+#demo .ctrl{background:var(--cr2);border-color:var(--crl)}
+#demo .lbl{color:var(--crm)}
+#demo .cue{background:#fff;border-color:#d9ccb6;color:var(--ink)}
+#demo .cue q{color:var(--ink)}#demo .cue .n{color:var(--crm)}
+#demo .prims{color:#5d5547}
+#demo .mem div{background:#fdf0ec;border-color:#f1cdc3;color:#6b3a31}
+#demo .dest div{background:#fff;border-color:var(--crl);color:var(--crm)}
+#demo .dest b{color:var(--ink)}
+#demo .dest .on{background:color-mix(in srgb,var(--c) 9%,#fff)}
 </style>
 </head>
 <body>
@@ -697,6 +720,12 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
   <div class="tpanel" id="tpanel" style="--c:var(--tell)"><div id="cpanel" role="tabpanel"></div></div>
 </div></section>
 
+<section class="band tight" id="pairs"><div class="wrap">
+  <p class="eyebrow">Cue → behavior</p>
+  <div class="head"><h2>Same scene, different cue</h2><p class="lede">Each row starts from one scene. Change only the cue, and the robot does something different. Rollouts are successful episodes from the benchmark.</p></div>
+  <div class="cvrows" id="cvrows"></div>
+</div></section>
+
 <section class="band tight" id="demo"><div class="wrap">
   <div class="head"><h2>Steer it yourself</h2><p class="lede">The policy was trained to put the mug in the cabinet. Pick a track and a cue, and watch the same robot, from the same start, put the mug in the drawer instead.</p></div>
   <div class="rigbox">
@@ -705,47 +734,47 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     <div class="stage" id="stage">
       <svg id="scene" viewBox="-10 -64 820 478" preserveAspectRatio="xMidYMid meet" role="img" aria-label="A robot arm moves a mug either to the cabinet, its trained habit, or to the drawer the cue asks for">
         <defs>
-          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1834"/><stop offset="1" stop-color="#16213f"/></linearGradient>
-          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#121a33"/><stop offset="1" stop-color="#070b17"/></linearGradient>
+          <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8f3ea"/><stop offset="1" stop-color="#efe6d7"/></linearGradient>
+          <linearGradient id="floorG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6dccb"/><stop offset="1" stop-color="#d8ccb7"/></linearGradient>
           <linearGradient id="metalW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbfcfe"/><stop offset=".42" stop-color="#e2e7ef"/><stop offset=".8" stop-color="#b4bdcd"/><stop offset="1" stop-color="#8d98ad"/></linearGradient>
           <linearGradient id="metalH" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f6fa"/><stop offset=".5" stop-color="#d3d9e4"/><stop offset="1" stop-color="#8d98ad"/></linearGradient>
           <radialGradient id="jointR" cx=".38" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#cfd6e2"/><stop offset="1" stop-color="#7f8aa0"/></radialGradient>
-          <radialGradient id="capR" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#5a6684"/><stop offset="1" stop-color="#1a2135"/></radialGradient>
-          <linearGradient id="ped" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a5675"/><stop offset=".3" stop-color="#5d6a8a"/><stop offset="1" stop-color="#1f2740"/></linearGradient>
+          <radialGradient id="capR" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#8a92a3"/><stop offset="1" stop-color="#3d4352"/></radialGradient>
+          <linearGradient id="ped" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c3c7cf"/><stop offset=".3" stop-color="#e4e6ea"/><stop offset="1" stop-color="#a3a9b5"/></linearGradient>
           <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ab7c"/><stop offset=".5" stop-color="#b48655"/><stop offset="1" stop-color="#7c5733"/></linearGradient>
-          <linearGradient id="carc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34405f"/><stop offset="1" stop-color="#222b45"/></linearGradient>
-          <linearGradient id="doorG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3c4a6e"/><stop offset="1" stop-color="#28324f"/></linearGradient>
+          <linearGradient id="carc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#efe8db"/><stop offset="1" stop-color="#e1d7c6"/></linearGradient>
+          <linearGradient id="doorG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbf8f2"/><stop offset="1" stop-color="#ece4d6"/></linearGradient>
           <linearGradient id="drawIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4128"/><stop offset=".35" stop-color="#9a7550"/><stop offset="1" stop-color="#b88f63"/></linearGradient>
           <linearGradient id="mugG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#eaeef5"/><stop offset="1" stop-color="#aab4c6"/></linearGradient>
-          <radialGradient id="shadowR"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
-          <pattern id="tile" width="30" height="20" patternUnits="userSpaceOnUse"><path d="M0 .5H30M.5 0V20" stroke="#fff" stroke-opacity=".06"/></pattern>
+          <radialGradient id="shadowR"><stop offset="0" stop-color="#5b4a32" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+          <pattern id="tile" width="30" height="20" patternUnits="userSpaceOnUse"><path d="M0 .5H30M.5 0V20" stroke="#8a7550" stroke-opacity=".10"/></pattern>
           <marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" fill="#22c55e" stroke="#0a0f1d" stroke-width="1"/></marker>
-          <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#6c768c"/></marker>
+          <marker id="ahg" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10z" fill="#b5a98f"/></marker>
         </defs>
         <rect x="-400" y="-400" width="1600" height="800" fill="url(#wall)"/>
         <rect x="330" y="196" width="450" height="54" fill="url(#tile)"/>
         <rect x="-400" y="400" width="1600" height="400" fill="url(#floorG)"/>
-        <rect x="-400" y="399" width="1600" height="2" fill="#2a3552"/>
+        <rect x="-400" y="399" width="1600" height="2" fill="#cdbfa8"/>
 
         <!-- wall cabinet: interior, items, shelf, door -->
         <g>
-          <rect x="554" y="34" width="212" height="164" rx="4" fill="#1b2340"/>
-          <rect x="564" y="44" width="192" height="140" fill="#0f162b"/>
+          <rect x="554" y="34" width="212" height="164" rx="4" fill="#e4dccd"/>
+          <rect x="564" y="44" width="192" height="140" fill="#d6ccba"/>
           <rect x="564" y="44" width="192" height="22" fill="#000" opacity=".28"/>
           <rect x="564" y="44" width="10" height="140" fill="#000" opacity=".22"/>
-          <rect x="704" y="140" width="26" height="42" rx="5" fill="#4b5a7c"/><rect x="702" y="134" width="30" height="9" rx="3" fill="#6b7a9c"/><rect x="709" y="150" width="5" height="26" rx="2" fill="#fff" opacity=".12"/>
+          <rect x="704" y="140" width="26" height="42" rx="5" fill="#9fb3a6"/><rect x="702" y="134" width="30" height="9" rx="3" fill="#b9c8be"/><rect x="709" y="150" width="5" height="26" rx="2" fill="#fff" opacity=".12"/>
           <path d="M738 160h16l-2 22h-12z" fill="#c9d1e0"/><path d="M738 160h16l-1 6h-14z" fill="#fff" opacity=".35"/>
-          <rect x="560" y="182" width="200" height="9" fill="#3c4870"/><rect x="560" y="182" width="200" height="2" fill="#6d7ba3"/>
+          <rect x="560" y="182" width="200" height="9" fill="#c8b89c"/><rect x="560" y="182" width="200" height="2" fill="#e8dcc5"/>
           <g id="door" style="transform-origin:766px 34px">
-            <rect x="554" y="34" width="212" height="164" rx="4" fill="url(#doorG)" stroke="#4d5b84" stroke-width="1.5"/>
-            <rect x="570" y="50" width="180" height="132" rx="3" fill="none" stroke="#56658f" stroke-width="2"/>
+            <rect x="554" y="34" width="212" height="164" rx="4" fill="url(#doorG)" stroke="#cdbfa8" stroke-width="1.5"/>
+            <rect x="570" y="50" width="180" height="132" rx="3" fill="none" stroke="#d8ccb7" stroke-width="2"/>
             <rect x="574" y="54" width="172" height="124" rx="2" fill="#fff" opacity=".03"/>
-            <path d="M571 51h178" stroke="#8090b8" stroke-opacity=".35"/>
-            <rect x="579" y="134" width="7" height="40" rx="3.5" fill="#000" opacity=".3" transform="translate(2 2)"/>
+            <path d="M571 51h178" stroke="#fff" stroke-opacity=".8"/>
+            <rect x="579" y="134" width="7" height="40" rx="3.5" fill="#5b4a32" opacity=".18" transform="translate(2 2)"/>
             <rect x="579" y="134" width="7" height="40" rx="3.5" fill="url(#metalH)"/>
           </g>
-          <rect x="560" y="198" width="200" height="8" fill="#000" opacity=".22"/>
-          <text x="660" y="20" text-anchor="middle" fill="#8f9ab3" font-size="15" font-weight="600" style="stroke:#0f1834">Cabinet · trained habit</text>
+          <rect x="560" y="198" width="200" height="8" fill="#5b4a32" opacity=".10"/>
+          <text x="660" y="20" text-anchor="middle" fill="#9a8c74" font-size="15" font-weight="600" style="stroke:none">Cabinet · trained habit</text>
         </g>
 
         <!-- drawer (slides out of the counter's front, toward the robot) -->
@@ -754,22 +783,22 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
           <rect x="346" y="278" width="200" height="4" fill="#d8b17f"/>
           <rect x="346" y="278" width="200" height="14" fill="#000" opacity=".25"/>
           <rect x="346" y="340" width="200" height="5" fill="#5a4128"/>
-          <rect x="334" y="270" width="14" height="82" rx="3" fill="#3f4c72"/>
-          <rect x="334" y="270" width="3" height="82" rx="1.5" fill="#7685ad"/>
+          <rect x="334" y="270" width="14" height="82" rx="3" fill="#e6ddcd"/>
+          <rect x="334" y="270" width="3" height="82" rx="1.5" fill="#fff"/>
           <rect x="326" y="298" width="9" height="4" fill="#8d98ad"/><rect x="326" y="322" width="9" height="4" fill="#8d98ad"/>
           <rect x="321" y="294" width="6" height="36" rx="3" fill="url(#metalH)"/>
         </g>
         <!-- counter -->
         <rect x="340" y="262" width="432" height="122" fill="url(#carc)"/>
-        <rect x="356" y="274" width="400" height="100" rx="3" fill="none" stroke="#fff" stroke-opacity=".06" stroke-width="2"/>
-        <rect x="340" y="384" width="432" height="16" fill="#10172b"/>
-        <rect x="340" y="262" width="6" height="8" fill="#3f4c72"/><rect x="340" y="352" width="6" height="32" fill="#3f4c72"/>
-        <rect x="340" y="263" width="432" height="7" fill="#000" opacity=".3"/>
+        <rect x="356" y="274" width="400" height="100" rx="3" fill="none" stroke="#8a7550" stroke-opacity=".12" stroke-width="2"/>
+        <rect x="340" y="384" width="432" height="16" fill="#cbbda5"/>
+        <rect x="340" y="262" width="6" height="8" fill="#e6ddcd"/><rect x="340" y="352" width="6" height="32" fill="#e6ddcd"/>
+        <rect x="340" y="263" width="432" height="7" fill="#5b4a32" opacity=".12"/>
         <rect x="328" y="248" width="452" height="15" rx="2" fill="url(#wood)"/>
         <path d="M329 248.6H779" stroke="#f0cfa4" stroke-opacity=".7"/>
-        <text x="270" y="384" text-anchor="middle" fill="#8f9ab3" font-size="15" font-weight="600" style="stroke:#0f1834">Drawer</text>
+        <text x="270" y="384" text-anchor="middle" fill="#9a8c74" font-size="15" font-weight="600" style="stroke:none">Drawer</text>
 
-        <path d="M450 205 C 470 110, 590 95, 640 140" fill="none" stroke="#6c768c" stroke-width="2.5" stroke-dasharray="6 7" marker-end="url(#ahg)"/>
+        <path d="M450 205 C 470 110, 590 95, 640 140" fill="none" stroke="#b5a98f" stroke-width="2.5" stroke-dasharray="6 7" marker-end="url(#ahg)"/>
         <g id="marks" opacity="0" style="transition:opacity .4s">
           <rect x="426" y="206" width="52" height="50" fill="#ff3b30" fill-opacity=".32" stroke="#ff3b30" stroke-width="2"/>
           <path d="M450 206 C 420 120, 300 150, 287 300" fill="none" stroke="#22c55e" stroke-width="6" stroke-linecap="round" marker-end="url(#ah)"/>
@@ -787,26 +816,26 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
           <ellipse cx="0" cy="-40" rx="18" ry="4.2" fill="#dfe4ee"/>
           <ellipse cx="0" cy="-39.4" rx="14.5" ry="3" fill="#7d889e"/>
         </g>
-        <text id="slip" x="0" y="0" text-anchor="middle" fill="#ff7b7b" font-size="15" font-weight="700" opacity="0" style="stroke:#0f1834">slipped</text>
+        <text id="slip" x="0" y="0" text-anchor="middle" fill="#d9483b" font-size="15" font-weight="700" opacity="0" style="stroke:none">slipped</text>
 
         <!-- robot -->
         <ellipse cx="180" cy="401" rx="70" ry="8" fill="url(#shadowR)"/>
-        <rect x="136" y="386" width="88" height="14" rx="3" fill="#2b3452"/>
+        <rect x="136" y="386" width="88" height="14" rx="3" fill="#6f7686"/>
         <circle cx="146" cy="393" r="2.5" fill="#8d98ad"/><circle cx="214" cy="393" r="2.5" fill="#8d98ad"/>
         <rect x="154" y="252" width="52" height="136" fill="url(#ped)"/>
-        <rect x="146" y="242" width="68" height="12" rx="3" fill="#3d4a6c"/>
-        <rect x="146" y="242" width="68" height="3" rx="1.5" fill="#6d7ba3"/>
-        <path d="M206 360 C 236 340, 232 270, 200 232" fill="none" stroke="#151b2c" stroke-width="5" stroke-linecap="round"/>
+        <rect x="146" y="242" width="68" height="12" rx="3" fill="#8b92a2"/>
+        <rect x="146" y="242" width="68" height="3" rx="1.5" fill="#c3c8d2"/>
+        <path d="M206 360 C 236 340, 232 270, 200 232" fill="none" stroke="#4a5060" stroke-width="5" stroke-linecap="round"/>
         <rect x="156" y="206" width="48" height="38" rx="10" fill="url(#metalH)"/>
-        <rect x="156" y="230" width="48" height="5" fill="#2b3452"/>
+        <rect x="156" y="230" width="48" height="5" fill="#6f7686"/>
         <g id="ua"><rect x="-22" y="-18" width="297" height="36" rx="18" fill="url(#metalW)"/><rect x="70" y="-18" width="120" height="3" fill="#fff" opacity=".7"/><rect x="40" y="9" width="180" height="2" fill="#000" opacity=".07"/></g>
         <g transform="translate(180 222)"><circle r="27" fill="url(#jointR)"/><circle r="17" fill="url(#capR)"/><circle r="17" fill="none" stroke="#9aa5ba" stroke-width="2"/><circle r="6" fill="#c9d0dd"/></g>
         <g id="fa"><rect x="-17" y="-15" width="274" height="30" rx="15" fill="url(#metalW)"/><rect x="60" y="-15" width="110" height="3" fill="#fff" opacity=".7"/><rect x="196" y="-15" width="10" height="30" fill="#2b3452"/></g>
         <g id="je"><circle r="22" fill="url(#jointR)"/><circle r="13" fill="url(#capR)"/><circle r="13" fill="none" stroke="#9aa5ba" stroke-width="2"/><circle r="4.5" fill="#c9d0dd"/></g>
         <g id="wr"><rect x="-12" y="0" width="24" height="26" rx="6" fill="url(#metalH)"/><circle r="17" fill="url(#jointR)"/><circle r="9" fill="url(#capR)"/><rect x="-17" y="24" width="34" height="5" rx="2" fill="#4a5675"/></g>
         <g id="gr">
-          <rect x="-28" y="-30" width="56" height="13" rx="4" fill="#2c3550"/>
-          <rect x="-28" y="-30" width="56" height="3" rx="1.5" fill="#56628a"/>
+          <rect x="-28" y="-30" width="56" height="13" rx="4" fill="#4f5666"/>
+          <rect x="-28" y="-30" width="56" height="3" rx="1.5" fill="#8b92a2"/>
           <rect x="-22" y="-19" width="44" height="3" fill="#151b2c"/>
           <g id="g1"><rect x="-5" y="-19" width="10" height="27" rx="2.5" fill="url(#metalH)"/><rect x="2" y="-8" width="3" height="15" rx="1" fill="#1a2135"/></g>
           <g id="g2"><rect x="-5" y="-19" width="10" height="27" rx="2.5" fill="url(#metalH)"/><rect x="-5" y="-8" width="3" height="15" rx="1" fill="#1a2135"/></g>
@@ -824,12 +853,6 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     </aside>
   </div>
   </div>
-</div></section>
-
-<section class="band tight" id="pairs"><div class="wrap">
-  <p class="eyebrow">Cue → behavior</p>
-  <div class="head"><h2>Same scene, different cue</h2><p class="lede">Each row starts from one scene. Change only the cue, and the robot does something different. Rollouts are successful episodes from the benchmark.</p></div>
-  <div class="cvrows" id="cvrows"></div>
 </div></section>
 
 <section class="band tight" id="benchmark"><div class="wrap">
@@ -1019,16 +1042,16 @@ function renderTracks(){
   $("subs").innerHTML=T.subs.map(x=>`<button type="button" class="sb" data-m="${x.m}" aria-pressed="${x.m===mode}">${x.name}</button>`).join("");
 }
 renderTracks();
-const DEMO=`<svg viewBox="0 0 220 100" style="width:100%;max-width:280px;display:block;margin-top:8px;border-radius:8px;background:#121c38" aria-label="Human-hand demonstration recorded in a different layout: the hand carries the mug from the counter into the open drawer on the left">
-<rect x="74" y="62" width="146" height="38" fill="#2a3450"/><rect x="70" y="56" width="150" height="7" rx="1.5" fill="#b8895a"/>
-<rect x="24" y="66" width="52" height="22" fill="#9a7550"/><rect x="24" y="66" width="52" height="5" fill="#000" opacity=".25"/><rect x="20" y="62" width="6" height="30" rx="1.5" fill="#3f4c72"/><rect x="15" y="70" width="4" height="13" rx="2" fill="#c4ccdb"/>
-<text x="48" y="99" text-anchor="middle" fill="#8f9ab3" font-size="9" style="stroke:none">drawer</text>
-<ellipse cx="128" cy="53" rx="13" ry="3.5" fill="#6b7a9c"/><path d="M115 53q13 9 26 0" fill="#56658f"/>
+const DEMO=`<svg viewBox="0 0 220 100" style="width:100%;max-width:280px;display:block;margin-top:8px;border-radius:8px;background:#f3ece0" aria-label="Human-hand demonstration recorded in a different layout: the hand carries the mug from the counter into the open drawer on the left">
+<rect x="74" y="62" width="146" height="38" fill="#e3d9c7"/><rect x="70" y="56" width="150" height="7" rx="1.5" fill="#b8895a"/>
+<rect x="24" y="66" width="52" height="22" fill="#9a7550"/><rect x="24" y="66" width="52" height="5" fill="#000" opacity=".25"/><rect x="20" y="62" width="6" height="30" rx="1.5" fill="#d9cfbd"/><rect x="15" y="70" width="4" height="13" rx="2" fill="#c4ccdb"/>
+<text x="48" y="99" text-anchor="middle" fill="#9a8c74" font-size="9" style="stroke:none">drawer</text>
+<ellipse cx="128" cy="53" rx="13" ry="3.5" fill="#b9c8be"/><path d="M115 53q13 9 26 0" fill="#9fb3a6"/>
 <g><path d="M6-27c3-10 14-22 30-30" stroke="#d9a47f" stroke-width="10" stroke-linecap="round" fill="none"/>
 <path d="M-8-18 8-18 7 0-7 0z" fill="#eef1f7"/><rect x="-8" y="-13" width="16" height="3" fill="#3a5cff" opacity=".85"/>
 <ellipse cx="3" cy="-21" rx="10" ry="8" fill="#e8b996"/><path d="M-6-16c-2 4-2 8 0 11M-2-15c-1 4-1 8 1 11M2-15c0 4 0 8 1 10" stroke="#d29c78" stroke-width="3.2" stroke-linecap="round" fill="none"/>
 <animateMotion dur="3.6s" repeatCount="indefinite" path="M196 56 C 170 6, 70 6, 50 86" keyPoints="0;0;1;1" keyTimes="0;.15;.72;1" calcMode="linear"/></g>
-<text x="8" y="15" fill="#cfd6e6" font-size="10.5" style="stroke:none">demo · different layout · human hand</text></svg>`;
+<text x="8" y="15" fill="#8a7f6e" font-size="10.5" style="stroke:none">demo · different layout · human hand</text></svg>`;
 const CUE={
  orig:()=>`<q>Put the mug in the cabinet.</q><div class="n">The original task. Its training data always ends in the cabinet.</div>`,
  tell:()=>`<q>Put the mug in the drawer.</q><div class="n">A pairing training never showed (Rebind). Only the instruction changed.</div>`,
