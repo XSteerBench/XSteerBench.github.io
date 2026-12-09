@@ -173,6 +173,17 @@ button{font:inherit;color:inherit}
 .tpanel .explore{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);align-items:start;gap:clamp(18px,3vw,44px);min-height:clamp(0px,24vw,330px)}
 .tpanel .cmp{aspect-ratio:16/9}.tpanel .cmpbox{position:relative}
 .tpanel .mini{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);z-index:3;margin:0;display:flex;gap:6px;padding:7px 9px;border-radius:99px;background:rgba(10,15,29,.55);backdrop-filter:blur(6px)}.tpanel .mini button{width:8px;height:8px;border-radius:99px;border:0;background:#fff;opacity:.45;transition:width .3s,opacity .3s}.tpanel .mini button[aria-pressed=true]{width:22px;opacity:1}.tpanel .mini button:hover{opacity:.85}
+.tpanel .vsw{display:inline-flex;gap:4px;padding:4px;margin-bottom:10px;border-radius:99px;background:color-mix(in srgb,var(--c) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--c) 30%,var(--line))}
+.tpanel .vsw button{border:0;background:none;padding:6px 14px;border-radius:99px;font:600 12.5px/1 Inter,system-ui,sans-serif;color:var(--mute);cursor:pointer}
+.tpanel .vsw button[aria-pressed=true]{background:var(--c);color:#fff}
+.v3{position:relative;display:grid;grid-template-columns:1fr 1.75fr;gap:8px;aspect-ratio:2.15;align-items:stretch}
+.v3 figure{position:relative;margin:0;border-radius:14px;overflow:hidden;background:#0c1222}
+.v3 video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.v3 figure:first-child video{object-fit:contain}
+.v3 .tl,.v3 .tr{position:absolute;top:10px;left:10px;padding:4px 9px;border-radius:99px;background:rgba(10,15,29,.6);color:#fff;font:600 11px/1.2 Inter,system-ui,sans-serif;backdrop-filter:blur(4px)}
+.v3 .cap{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:4px 9px;border-radius:8px;background:rgba(10,15,29,.6);color:#fff;font:500 11.5px/1.3 "JetBrains Mono",monospace;backdrop-filter:blur(4px)}
+.v3+.mini,.cmpbox:has(.v3) .mini{bottom:auto;top:calc(100% + 10px)}
+.cmpbox:has(.v3){margin-bottom:34px}
 .tpanel .side{padding-top:4px}.tpanel .side h3{font-size:24px;color:var(--ink);margin-bottom:12px}
 .tpanel .side p{font-size:15.5px;line-height:1.65;text-align:justify}.tpanel .side .pts{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);gap:12px}.tpanel .side .pts div{font-size:14.5px;line-height:1.5;color:var(--mute);align-items:center}.tpanel .side .pts b{display:inline-block;min-width:4em;color:var(--ink);font-weight:650;margin-right:6px}
 .tpanel .trybox{padding:clamp(18px,2.4vw,28px)}
@@ -1258,10 +1269,14 @@ const EX={
  tell:{title:"Instruct: telling",c:"var(--tell)",text:"The same instruction is delivered in language alone or with visual primitives drawn on the image. Primitives ground the intent directly: what to manipulate and where it should go.",
   pairs:[["cue/tell_a_orig.jpg","cue/tell_a_marks.jpg"],["cue/tell_b_orig.jpg","cue/tell_b_marks.jpg"]],l:["Observation","With visual primitives"],
   pts:[['<rect x="3" y="3" width="22" height="16" fill="#ff3b30" fill-opacity=".35" stroke="#ff3b30" stroke-width="2"/>',"Box: the object to manipulate"],['<path d="M3 17 C10 3 18 3 25 10" stroke="#22c55e" stroke-width="4" fill="none" stroke-linecap="round"/>',"Line: the gripper's path to release"],['<circle cx="14" cy="11" r="7" fill="#facc15" stroke="#000" stroke-width="1.5"/>',"Point: where the object comes to rest"],['<path d="M14 2l2.6 5.4 6 .8-4.3 4.2 1 5.9L14 15.5l-5.3 2.8 1-5.9-4.3-4.2 6-.8z" fill="#ff3b30" stroke="#000" stroke-width="1"/>',"Star: where the hand first grasps"]]},
- show:{title:"Imitate: showing",c:"var(--show)",text:"A robot demonstration is converted into a human-hand video with MiniMax H3, cut at the same sub-stage boundaries as the language cues. Every demonstration is recorded in a layout different from the test scene.",
+ show:{title:"Imitate: showing",c:"var(--show)",text:"A robot demonstration is converted into a human video with MiniMax H3, cut at the same sub-stage boundaries as the language cues. It comes in two views: first-person, seen from the robot's own camera, or third-person, from a fixed external camera. Every demonstration is recorded in a layout different from the test scene.",
+  views:[["first","First-person"],["third","Third-person"]],
+  third:[["rc365_sink","RoboCasa365","Bowl from the counter into the sink"],["libero_drawer","LIBERO-Plus","Open the middle drawer"],["gr1_plate","RoboCasa GR1","Biscuit from the tray onto the plate"]],
   pairs:[["cue/show_a_robot.jpg","cue/show_a_human.jpg"],["cue/show_b_robot.jpg","cue/show_b_human.jpg"]],l:["Robot demonstration","Human-hand video"],
   pts:[[null,"Target: which objects and destinations the demo involves"],[null,"Manner: how the action is performed"],[null,"Sequence: the order of sub-tasks"]]}};
 function cmpHTML(a,b,l){return `<div class="cmp" id="cmp" style="--p:50%"><img src="${IMG+a}" alt="${l[0]}"><img class="over" src="${IMG+b}" alt="${l[1]}"><span class="tl">${l[0]}</span><span class="tr">${l[1]}</span><div class="bar"></div><div class="knob">⇆</div><input type="range" min="0" max="100" value="50" aria-label="Compare ${l[0]} and ${l[1]}"></div>`}
+const IV="assets/videos/imitate/";
+function thirdHTML(x){return `<div class="v3"><figure><video src="${IV+x[0]}_robot.mp4" poster="${IV+x[0]}_robot.jpg" muted loop playsinline autoplay></video><span class="tl">Robot data</span></figure><figure><video src="${IV+x[0]}_human3p.mp4" poster="${IV+x[0]}_human3p.jpg" muted loop playsinline autoplay></video><span class="tr">Human video · third-person</span><span class="cap">${x[1]} · ${x[2]}</span></figure></div>`}
 function renderCue(t){
   if(t==="try"){
     $("cpanel").innerHTML=`<div class="explore in"><div class="trybox">
@@ -1276,12 +1291,14 @@ function renderCue(t){
     const pick=i=>{const h=HC[i];$("tmem").textContent=h[2];$("ta2").textContent=h[3];document.querySelectorAll("#hc .pill").forEach(b=>b.setAttribute("aria-pressed",b.dataset.i==i))};
     $("hc").onclick=e=>{const b=e.target.closest(".pill");if(b)pick(+b.dataset.i)};pick(0);return;
   }
-  const E=EX[t];let k=0;
-  $("cpanel").innerHTML=`<div class="explore in"><div class="cmpbox"><div id="cmpw"></div><div class="mini" id="mini" role="group" aria-label="Examples">${E.pairs.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}" aria-label="Example ${i+1}"></button>`).join("")}</div></div>
+  const E=EX[t];let k=0,view="first";
+  $("cpanel").innerHTML=`<div class="explore in"><div class="cmpbox">${E.views?`<div class="vsw" id="vsw" role="group" aria-label="Demonstration view">${E.views.map(([v,l],i)=>`<button type="button" data-v="${v}" aria-pressed="${i===0}">${l}</button>`).join("")}</div>`:""}<div id="cmpw"></div><div class="mini" id="mini" role="group" aria-label="Examples">${E.pairs.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}" aria-label="Example ${i+1}"></button>`).join("")}</div></div>
    <div class="side"><h3>${E.title}</h3><p>${E.text}</p><div class="pts">${E.pts.map(([s,txt])=>`<div>${s?`<svg viewBox="0 0 28 22">${s}</svg>`:`<span style="color:${E.c}">●</span>`}<span>${txt.replace(/^([^:]+):/,"<b>$1</b>")}</span></div>`).join("")}</div></div></div>`;
-  const show=i=>{$("cmpw").innerHTML=cmpHTML(E.pairs[i][0],E.pairs[i][1],E.l);const c=$("cmp");c.querySelector("input").oninput=e=>c.style.setProperty("--p",e.target.value+"%");
+  const dots=n=>{$("mini").innerHTML=Array.from({length:n},(_,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}" aria-label="Example ${i+1}"></button>`).join("")};
+  const show=i=>{if(view==="third"){$("cmpw").innerHTML=thirdHTML(E.third[i]);return}$("cmpw").innerHTML=cmpHTML(E.pairs[i][0],E.pairs[i][1],E.l);const c=$("cmp");c.querySelector("input").oninput=e=>c.style.setProperty("--p",e.target.value+"%");
     if(!RM){let v=50,dir=1,n=0;const sw=()=>{if(!c.isConnected||c.dataset.touched)return;v+=dir*1.2;if(v>78||v<22){dir*=-1;n++}c.style.setProperty("--p",v+"%");c.querySelector("input").value=v;if(n<2||Math.abs(v-50)>1.3)requestAnimationFrame(sw);else c.style.setProperty("--p","50%")};c.addEventListener("pointerdown",()=>c.dataset.touched=1);setTimeout(()=>requestAnimationFrame(sw),400)}};
   $("mini").onclick=e=>{const b=e.target.closest("button");if(!b)return;document.querySelectorAll("#mini button").forEach(x=>x.setAttribute("aria-pressed",x===b));show(+b.dataset.i)};
+  if(E.views)$("vsw").onclick=e=>{const b=e.target.closest("button");if(!b||b.dataset.v===view)return;view=b.dataset.v;document.querySelectorAll("#vsw button").forEach(x=>x.setAttribute("aria-pressed",x===b));dots(view==="third"?E.third.length:E.pairs.length);show(0)};
   show(0);
 }
 {const order=["tell","show","try"];let curT="tell";
@@ -1851,11 +1868,14 @@ const ROWS=[
  {k:"show",tag:"Imitate · Motion",pf:"RoboTwin 2.0",what:"A human-hand video, recorded in another layout, shows how.",sep:"→",
   a:{l:"CUE",t:"Human hand lifts the bowl over the low wall.",v:"im_mot010_human.mp4",s:"1.5×"},
   b:{l:"TASK",t:"Lift the bowl over the wall onto the plate, in the test layout.",v:"im_mot010_robot.mp4",s:"1.5×"}},
+ {k:"show",tag:"Imitate · Target",pf:"RoboCasa365",what:"A third-person human video names the object and where it goes.",sep:"→",
+  a:{l:"CUE",t:"A person moves the white bowl from the counter into the sink.",v:"../imitate/rc365_sink_human3p.mp4",s:"1×"},
+  b:{l:"ROBOT",t:"The same task in the robot's own data: bowl into the sink.",v:"../imitate/rc365_sink_robot.mp4",s:"1×",fit:1}},
  {k:"tell",tag:"Instruct · Visual primitives",pf:"Real · Astribot S1",what:"The same cue format carries over to a real robot.",sep:"→",
   a:{l:"CUE",t:"Put the bowl into the microwave.",img:"assets/videos/real/i14_cue2.jpg"},
   b:{l:"ROBOT",t:"Real episode, this sub-stage.",v:"../real/i14.mp4#t=7,17.5",s:"1×"}},
 ];
-const cell=(c,x)=>`<figure class="cvc"><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption><div class="v">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<video muted loop playsinline preload="none" data-src="${V+x.v}"></video>`}${x.s?`<span class="spd">${x.s}</span>`:""}</div></figure>`;
+const cell=(c,x)=>`<figure class="cvc"><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption><div class="v">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<video muted loop playsinline preload="none" data-src="${V+x.v}"${x.fit?' style="object-fit:contain"':""}></video>`}${x.s?`<span class="spd">${x.s}</span>`:""}</div></figure>`;
 $("cvrows").innerHTML=ROWS.map(r=>`<div class="cvr" style="--c:${T[r.k]}"><div class="m"><span class="tag"><i></i>${r.tag}</span><span class="pf">${r.pf}</span><p class="what">${r.what}</p></div>${cell(r.k,r.a)}<span class="sep ${r.sep==="→"?"arrow":""}">${r.sep}</span>${cell(r.k,r.b)}</div>`).join("");
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px 0px"});
 document.querySelectorAll("#cvrows video").forEach(v=>{v.addEventListener("loadeddata",()=>{const m=v.dataset.src.match(/#t=([\d.]+),([\d.]+)/);if(m){v.currentTime=+m[1];v.ontimeupdate=()=>{if(v.currentTime>=+m[2]||v.currentTime<+m[1]-.5)v.currentTime=+m[1]}}});io.observe(v)});
