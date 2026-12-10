@@ -32,7 +32,7 @@ h2{font-size:clamp(30px,4vw,46px);font-weight:800}
 h3{font-size:20px;font-weight:700;line-height:1.25}
 p{margin:0}
 button{font:inherit;color:inherit}
-.wrap{max-width:1240px;margin:0 auto}
+.wrap{max-width:1040px;margin:0 auto}
 .band{padding-block:clamp(56px,7vw,104px);padding-inline:max(5vw,16px)}
 .band+.band{border-top:1px solid var(--line)}
 .lede{color:var(--mute);font-size:17px;max-width:none;margin-top:14px;text-align:justify}
@@ -42,9 +42,10 @@ button{font:inherit;color:inherit}
 
 /* nav: plain white, text links, in the style of robodojo-benchmark.com */
 .nav{position:sticky;top:0;z-index:30;padding:14px max(3vw,12px) 0;pointer-events:none;transition:padding .3s ease}
-.nav .wrap{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1140px;min-height:56px;margin:0 auto;padding:.4rem clamp(1.1rem,3vw,2.6rem);border:1px solid transparent;border-radius:999px;background:transparent;transition:background .4s ease,border-color .4s ease,box-shadow .4s ease}
+.nav .wrap{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;gap:18px;max-width:1040px;min-height:56px;margin:0 auto;padding:.4rem clamp(1.1rem,3vw,2.6rem);border:1px solid transparent;border-radius:999px;background:transparent;transition:background .4s ease,border-color .4s ease,box-shadow .4s ease}
 .nav.stuck .wrap{background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line);box-shadow:0 4px 14px rgba(12,18,34,.07)}
 .nav-l{display:flex;align-items:center;gap:clamp(22px,4vw,44px);min-width:0}
+.brand .x{background:linear-gradient(135deg,#5f8bff,#1f4fe6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 .brand{font:800 19px "Inter Tight",sans-serif;text-decoration:none;flex:none;letter-spacing:-.02em;color:var(--ink)}
 .toc,.nav-r{display:flex;align-items:center;gap:clamp(16px,2.6vw,30px);overflow-x:auto;scrollbar-width:none}
 .toc::-webkit-scrollbar{display:none}
@@ -149,7 +150,7 @@ button{font:inherit;color:inherit}
 
 .intro{text-align:center;max-width:1200px;margin:0 auto clamp(48px,6vw,88px)}
 .intro h1{font:700 clamp(24px,2.75vw,40px)/1.18 "Inter Tight",sans-serif;letter-spacing:-.03em;text-wrap:balance}
-.intro .nm{display:table;margin-inline:auto;font-size:clamp(56px,8vw,104px);font-weight:800;letter-spacing:-.05em;line-height:.95;margin-bottom:14px;background:linear-gradient(90deg,var(--tell),var(--show) 55%,var(--try));-webkit-background-clip:text;background-clip:text;color:transparent}
+.intro .nm{display:table;margin-inline:auto;font-size:clamp(56px,8vw,104px);font-weight:800;letter-spacing:-.05em;line-height:.95;margin-bottom:14px;color:var(--ink)}
 .intro .au{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin-top:26px;font-size:clamp(17px,1.5vw,20px);font-weight:500}
 .intro .af{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;margin-top:10px;color:var(--mute);font-size:16px}
 .intro sup{font-size:.62em;margin-left:1px;color:var(--mute)}
@@ -234,7 +235,7 @@ button{font:inherit;color:inherit}
 .count{border-top:3px solid var(--c,var(--ink));padding-top:12px}
 .count b{display:block;font:800 clamp(40px,5vw,60px)/1 "Inter Tight",sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .count span{color:var(--mute);font-size:14px}
-.mx{display:grid;grid-template-columns:92px repeat(4,minmax(0,1fr));gap:6px}
+.mx{display:grid;grid-template-columns:78px repeat(4,minmax(0,1fr));gap:6px}
 .cell.empty{align-items:center}
 .mx .h{font-weight:700;font-size:14px;padding:6px 4px;display:flex;align-items:end}
 .mx .r{font-weight:700;display:flex;align-items:center;gap:8px;font-size:15px}
@@ -244,7 +245,7 @@ button{font:inherit;color:inherit}
 .cell.empty{background:var(--panel);border-color:var(--line);color:var(--mute);cursor:default;justify-content:center}
 .cell{flex-direction:column;align-items:stretch;justify-content:center;gap:4px}
 .cell.on{outline:2px solid var(--c);outline-offset:1px}
-.sp{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 8px;border-radius:7px;font-weight:600;font-size:13.5px;line-height:1.2;transition:background .2s,color .2s}
+.sp{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 6px;border-radius:7px;font-weight:600;font-size:13px;line-height:1.2;white-space:nowrap;transition:background .2s,color .2s}
 .sp:hover{background:color-mix(in srgb,var(--c) 14%,transparent)}
 .sp[aria-pressed=true]{background:var(--c);color:#fff}
 .sp:focus-visible{outline:2px solid var(--c)}
@@ -358,7 +359,7 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
 .note{font-size:12.5px;color:var(--mute);margin-top:10px}
 
-/* cover: video tiles pop in, freeze into a mosaic that spells XSteer, frosted glass carries the title */
+/* cover: video tiles pop in behind frosted glass; a plain XSteer wordmark and the title sit on top */
 .cover{position:sticky;top:0;height:100svh;min-height:520px;overflow:hidden;background:#05070f;color:#eef2f8;z-index:0}
 .cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .cover video{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
@@ -558,26 +559,36 @@ h2,.intro h1{font-family:"EB Garamond",Georgia,serif;font-weight:500;letter-spac
 h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 .intro h1{font-size:clamp(28px,3.1vw,46px);line-height:1.12}
 /* cue -> behavior rows */
-.intro .nm{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.05em}
-.cvrows{display:grid;gap:0;margin-top:8px;border-top:1px solid var(--line)}
-.cvr{display:grid;grid-template-columns:minmax(220px,1.25fr) minmax(0,1fr) 30px minmax(0,1fr);gap:clamp(12px,1.6vw,22px);align-items:start;padding:16px 0;border-bottom:1px solid var(--line)}
-.cvr .m{display:grid;gap:8px;align-content:start;padding-top:2px}
-.cvr .tag{display:inline-flex;align-items:center;gap:7px;width:max-content;padding:5px 10px;border-radius:99px;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.intro .nm{font-family:"EB Garamond",Georgia,serif;font-weight:600;letter-spacing:-.015em;line-height:1}
+.intro .nm .x{background:linear-gradient(135deg,#5f8bff,#1f4fe6);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.cvx{margin-top:8px}
+.cvrows{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0;padding:4px 2px 14px;scrollbar-width:none;overscroll-behavior-x:contain}
+.cvrows::-webkit-scrollbar{display:none}
+.cvr{flex:0 0 min(820px,88%);scroll-snap-align:start;display:grid;gap:10px;align-content:start;padding:18px 20px 20px;border:1px solid var(--line);border-radius:18px;background:var(--bg)}
+.cvr .m{display:flex;align-items:center;gap:10px}
+.cvr .tag{display:inline-flex;align-items:center;gap:7px;padding:5px 10px;border-radius:99px;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
 .cvr .tag i{width:7px;height:7px;border-radius:50%;background:var(--c)}
-.cvr .pf{font:500 12px/1.3 "JetBrains Mono",monospace;color:var(--mute);letter-spacing:.02em}
-.cvr .what{font:500 19px/1.3 "EB Garamond",Georgia,serif;color:var(--ink)}
+.cvr .pf{font:500 12px/1.3 "JetBrains Mono",monospace;color:var(--mute)}
+.cvr .what{margin:2px 0 4px;font:500 21px/1.25 "EB Garamond",Georgia,serif;color:var(--ink)}
+.cvr .pair{display:grid;grid-template-columns:minmax(0,1fr) 26px minmax(0,1fr);gap:10px;align-items:start}
 .cvr .sep{align-self:center;justify-self:center;margin-top:28px;font:600 12px/1 "JetBrains Mono",monospace;color:var(--mute)}
 .cvr .sep.arrow{font-size:20px;color:var(--c)}
 .cvc{margin:0;display:grid;gap:8px}
-.cvc figcaption{display:flex;gap:8px;align-items:baseline;min-height:2.6em;font-size:13.5px;line-height:1.35;color:var(--ink)}
+.cvc figcaption{display:flex;gap:8px;align-items:baseline;min-height:2.7em;font-size:13.5px;line-height:1.35;color:var(--ink)}
 .cvc figcaption b{flex:none;font:600 10.5px/1.5 "JetBrains Mono",monospace;letter-spacing:.06em;color:var(--c)}
 .cvc .v{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0c1222;border:1px solid var(--line)}
 .cvc video,.cvc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cvc .spd{position:absolute;right:8px;top:8px;padding:3px 7px;border-radius:6px;background:rgba(10,14,24,.72);color:#fff;font:600 10.5px/1 "JetBrains Mono",monospace}
-@media(max-width:860px){.cvr{grid-template-columns:1fr 1fr}.cvr .m{grid-column:1/-1}.cvr .sep{display:none}}
+.cvnav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+.cvb{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:17px;cursor:pointer}
+.cvb:disabled{opacity:.35;cursor:default}
+.cvdots{display:flex;gap:8px}
+.cvdots button{width:9px;height:9px;padding:0;border:0;border-radius:99px;background:color-mix(in srgb,var(--c) 30%,#d6d9df);cursor:pointer;transition:width .25s,background .25s}
+.cvdots button[aria-current="true"]{width:26px;background:var(--c)}
+@media(max-width:640px){.cvr{flex-basis:92%;padding:14px}.cvr .pair{grid-template-columns:1fr 1fr}.cvr .sep{display:none}}
 
 /* benchmark stage */
-.bstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(360px,1.15fr) minmax(0,1fr);gap:clamp(12px,2vw,32px);align-items:start;margin:10px 0 34px}
+.bstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr) minmax(0,1fr);gap:clamp(12px,2vw,32px);align-items:start;margin:10px 0 34px}
 .bpanel h3{font:500 clamp(20px,1.8vw,26px)/1.1 "EB Garamond",Georgia,serif;letter-spacing:-.005em;margin:0 0 18px}
 .bpanel:last-child h3{text-align:right}
 .bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
@@ -588,7 +599,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 .rb img{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .rb:hover img{transform:translateY(-4px) scale(1.06)}
 .rb.tall .im{height:clamp(104px,10vw,150px)}
-.rb b{font:600 13.5px/1.15 Inter,sans-serif;color:var(--ink)}
+.rb b{font:600 12.5px/1.15 Inter,sans-serif;color:var(--ink);white-space:nowrap}
 .rb small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
 .bgrid4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .bdonut{display:grid;justify-items:center;gap:6px;position:relative}
@@ -603,9 +614,10 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 #donut .tl{font-weight:700;font-size:14px;fill:#fff}
 #donut .ctr{font:700 40px "Inter Tight",Inter,sans-serif;fill:var(--ink);letter-spacing:-.02em}
 #donut .ctl{font-size:14px;fill:var(--mute);font-weight:500}
-.btag{margin:4px 0 0;white-space:nowrap;font:600 clamp(13px,1.15vw,17px)/1.3 "Inter Tight",Inter,sans-serif;color:var(--ink);text-align:center}
+.btag{margin:4px 0 0;text-wrap:balance;font:600 clamp(13px,1.05vw,15px)/1.4 "Inter Tight",Inter,sans-serif;color:var(--ink);text-align:center}
 .btag i{font-style:normal;color:var(--mute);margin:0 6px}
-.mxrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:stretch;margin-bottom:28px}
+.btag span{white-space:nowrap}
+.mxrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(16px,2.4vw,32px);align-items:stretch;margin-bottom:28px}
 .mxrow .def{margin-top:0}
 @media(max-width:1180px){.bstage{grid-template-columns:1fr 1fr}.bdonut{grid-column:1/-1;order:-1}.bpanel:last-child h3{text-align:left}}
 @media(max-width:760px){.bstage{grid-template-columns:1fr}.mxrow{grid-template-columns:1fr}}
@@ -657,6 +669,18 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 @keyframes steam{0%{stroke-dashoffset:22;opacity:0;transform:translateY(4px)}35%{opacity:1}100%{stroke-dashoffset:-22;opacity:0;transform:translateY(-6px)}}
 @media(prefers-reduced-motion:reduce){#scene .steam path{animation:none;stroke-dasharray:none;opacity:.5}}
 </style>
+<style>
+/* left "on this page" rail, after the GR00T 2 page */
+.rail{position:fixed;top:104px;left:20px;width:184px;max-height:calc(100vh - 128px);overflow-y:auto;z-index:20;font:400 13.5px/1.35 Inter,sans-serif;opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .25s,transform .25s,visibility .25s}
+.rail.show{opacity:1;visibility:visible;transform:none}
+.rail-h{font:600 11px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#9ca3af;margin:0 0 10px 12px}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail a{display:block;padding:5px 8px 5px 12px;border-left:2px solid #d1d5db;color:#6b7280;text-decoration:none;transition:color .2s,border-color .2s}
+.rail a:hover{color:var(--ink);border-left-color:#9ca3af}
+.rail a.on{color:var(--tell);border-left-color:var(--tell);font-weight:600}
+.rail a:focus-visible{outline:2px solid var(--tell);outline-offset:2px}
+@media(max-width:1359px){.rail{display:none}}
+</style>
 </head>
 <body>
 
@@ -684,9 +708,23 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 </section>
 <div class="page">
 
+<nav class="rail" id="rail" aria-label="On this page">
+  <p class="rail-h">On this page</p>
+  <ol>
+    <li><a href="#top">Overview</a></li>
+    <li><a href="#cues">Three ways to steer</a></li>
+    <li><a href="#demo">Steer it yourself</a></li>
+    <li><a href="#benchmark">Task design</a></li>
+    <li><a href="#pipeline">How cues are built</a></li>
+    <li><a href="#findings">What we found</a></li>
+    <li><a href="#real">Real robot</a></li>
+    <li><a href="#rollouts">More demonstrations</a></li>
+    <li><a href="#cite">BibTeX</a></li>
+  </ol>
+</nav>
 <nav class="nav" id="nav" aria-label="Sections"><div class="wrap">
   <div class="nav-l">
-    <a class="brand" href="#top">XSteer</a>
+    <a class="brand" href="#top"><span class="x">X</span>Steer</a>
     <div class="toc" id="toc">
       <a href="#top">Overview</a><a href="#cues">Steering</a><a href="#pipeline">Pipeline</a><a href="#findings">Findings</a><a href="#real">Real world</a><a href="#rollouts">More</a><a href="#cite">BibTeX</a>
     </div>
@@ -703,7 +741,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 
 <section class="band" id="top"><div class="wrap">
   <header class="intro">
-    <h1><span class="nm">XSteer</span>A Benchmark for Robot Policy Steerability</h1>
+    <h1><span class="nm"><span class="x">X</span>Steer</span>A Benchmark for Robot Policy Steerability</h1>
     <!-- authors/affiliation hidden for now
     <p class="au"><span>A<sup>1</sup></span><span>B<sup>1</sup></span><span>C<sup>1</sup></span></p>
     <p class="af"><span><sup>1</sup>COCOMatrix</span></p>
@@ -738,11 +776,13 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
   <div class="tpanel" id="tpanel" style="--c:var(--tell)"><div id="cpanel" role="tabpanel"></div></div>
 </div></section>
 
+<!-- "Same scene, different cue" hidden for now
 <section class="band tight" id="pairs"><div class="wrap">
   <p class="eyebrow">Cue → behavior</p>
-  <div class="head"><h2>Same scene, different cue</h2><p class="lede">Each row starts from one scene. Change only the cue, and the robot does something different. Rollouts are successful episodes from the benchmark.</p></div>
-  <div class="cvrows" id="cvrows"></div>
+  <div class="head"><h2>Same scene, different cue</h2><p class="lede">Each card starts from one scene. Change only the cue, and the robot does something different. Rollouts are successful episodes from the benchmark.</p></div>
+  <div class="cvx"><div class="cvrows" id="cvrows"></div><div class="cvnav"><button type="button" class="cvb" id="cvprev" aria-label="Previous">&#8592;</button><div class="cvdots" id="cvdots"></div><button type="button" class="cvb" id="cvnext" aria-label="Next">&#8594;</button></div></div>
 </div></section>
+-->
 
 <section class="band tight" id="demo"><div class="wrap">
   <div class="head"><h2>Steer it yourself</h2><p class="lede">The policy was trained to put the mug in the cabinet. Pick a track and a cue, and watch the same robot, from the same start, put the mug in the drawer instead.</p></div>
@@ -943,7 +983,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 </div></section>
 
 <section class="band tight" id="benchmark"><div class="wrap">
-  <div class="head"><h2>One capability map for all three tracks</h2><p class="lede">Splits are organized by what steering demands of the policy: grounding the cue in the scene, controlling the motion the way it asks, composing known skills into new sequences, and recovering when things go wrong. Every task breaks the training habit, so success can only come from the cue. Click a split to see how it is built.</p></div>
+  <div class="head"><h2>Task design protocol</h2><p class="lede">Splits are organized by what steering demands of the policy: grounding the cue in the scene, controlling the motion the way it asks, composing known skills into new sequences, and recovering when things go wrong. Every task breaks the training habit, so success can only come from the cue. Click a split to see how it is built.</p></div>
   <div class="bstage" id="bstage">
     <div class="bpanel">
       <h3>Arms &amp; whole-body robots</h3>
@@ -951,7 +991,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     </div>
     <div class="bdonut">
       <svg id="donut" viewBox="-210 -210 420 420" role="img" aria-label="2,020 tasks: Instruct 1,100, Imitate 720, Iterate 200"></svg>
-      <p class="btag">One cue interface <i>·</i> any policy <i>·</i> any embodiment</p>
+      <p class="btag"><span>One cue interface</span> <i>·</i> <span>any policy</span> <i>·</i> <span>any embodiment</span></p>
     </div>
     <div class="bpanel">
       <h3>Grippers &amp; dexterous hands</h3>
@@ -964,11 +1004,13 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     <div class="def" id="def" aria-live="polite"></div>
   </div>
 <div hidden><div id="stabs"></div><div id="slegend"></div><div id="sbars"></div></div>
+<!-- metric cards hidden for now
   <div class="metrics">
     <div class="metric"><h3>Success rate</h3><div class="f">SR<sub>j</sub>(g) = (1/K) Σ<sub>k</sub> s(o<sub>j,k</sub>, g)</div><p>K trials per item. Acting as in training is not enough, so a success already requires following the cue.</p></div>
     <div class="metric"><h3>Steering ratio</h3><div class="f">Steer = mean<sub>j</sub> min(1, SR<sub>j</sub>(g) / SR<sub>j</sub>(ḡ))</div><p>Share of the policy's original capability that the cue redirects to the new behavior, paired with the original task ḡ under the same seeds.</p></div>
     <div class="metric"><h3>Steering gain</h3><div class="f">Δ<sub>j</sub> = SR<sub>j</sub>(g) − SR<sub>j</sub>(∅)</div><p>What the cue adds over the same system without it. In Iterate it separates learning from history from a plain retry.</p></div>
   </div>
+-->
 </div></section>
 
 <section class="band" id="pipeline"><div class="wrap">
@@ -1459,12 +1501,10 @@ const cv=document.getElementById("mosaic"),ctx=cv.getContext("2d"),vid=document.
 const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const TW=192,TH=144,TC=8,NT=48;           // sprite: 8x6 tiles of 192x144
 const FILL=2.8,HOLD=.35,FREEZE=1.2;        // seconds: pop-in, play, morph to mosaic
-const COLS=[[123,147,255],[51,209,189],[255,125,89]];
 let G=null,t0=0,raf=0,visible=true,finished=false;
 let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 const easeBack=p=>{const c=1.6;return 1+(c+1)*(p-1)**3+c*(p-1)**2};
 const smooth=p=>p<=0?0:p>=1?1:p*p*(3-2*p);
-function grad(u){const s=u*2,i=Math.min(1,Math.floor(s)),f=s-i,a=COLS[i],b=COLS[i+1];return a.map((v,k)=>Math.round(v+(b[k]-v)*f))}
 const tx=document.getElementById("mtxt"),tctx=tx.getContext("2d");
 function layout(){
   const dpr=Math.min(1.5,devicePixelRatio||1),W=cover.clientWidth,H=cover.clientHeight;
@@ -1478,23 +1518,20 @@ function layout(){
   }
   const ord=cells.map((_,i)=>i).sort(()=>rnd()-.5);       // pop-in order: random, accelerating
   ord.forEach((ci,n)=>cells[ci].t=FILL*Math.pow(n/ord.length,.62));
-  // letter mask on a finer grid than the tiles
-  const s=cols<=6?7:4,mw=cols*s,mh=rows*s,m=document.createElement("canvas");m.width=mw;m.height=mh;const mc=m.getContext("2d");
-  let fs=mh;mc.font=`800 ${fs}px "Inter Tight",Inter,sans-serif`;
-  const tw=mc.measureText("XSteer").width;fs=Math.min(fs*(mw*.86)/tw,mh*.36);
-  mc.font=`800 ${fs}px "Inter Tight",Inter,sans-serif`;mc.textAlign="center";mc.textBaseline="middle";mc.fillStyle="#fff";
-  mc.fillText("XSteer",mw/2,W<720?mh*.34:mh*.38);
-  const d=mc.getImageData(0,0,mw,mh).data;
-  // the mosaic letters live on their own canvas, drawn once; CSS reveals them
-  const sw=cw/s,sh=ch/s,pad=Math.max(1,sw*.08);tctx.clearRect(0,0,W,H);
-  for(let gy=0;gy<mh;gy++)for(let gx=0;gx<mw;gx++){
-    if(d[(gy*mw+gx)*4+3]<=110)continue;
-    const [r,g,b]=grad(gx/mw),X=gx*sw,Y=oy+gy*sh;
-    tctx.fillStyle=`rgba(${r},${g},${b},.88)`;tctx.fillRect(X+pad,Y+pad,sw-2*pad,sh-2*pad);
-    tctx.fillStyle="rgba(255,255,255,.3)";tctx.fillRect(X+pad,Y+pad,sw-2*pad,Math.max(1,sh*.12));
-  }
-  let bot=0;for(let i=d.length/4-1;i>=0;i--)if(d[i*4+3]>110){bot=Math.floor(i/mw)+1;break}
-  cover.style.setProperty("--ty",(oy+bot*sh)+"px");
+  // plain wordmark: clean type over the glass, no mosaic
+  tctx.clearRect(0,0,W,H);
+  const FF='"Inter Tight",Inter,sans-serif';let fs=100;tctx.font=`700 ${fs}px ${FF}`;
+  fs=Math.min(fs*(W*(W<720?.78:.5))/tctx.measureText("XSteer").width,H*.24);
+  tctx.font=`700 ${fs}px ${FF}`;tctx.textAlign="center";tctx.textBaseline="alphabetic";
+  if("letterSpacing" in tctx)tctx.letterSpacing=`${(-.035*fs).toFixed(1)}px`;
+  const cy=H*(W<720?.36:.4),m=tctx.measureText("XSteer"),base=cy+(m.actualBoundingBoxAscent-m.actualBoundingBoxDescent)/2;
+  tctx.shadowColor="rgba(0,0,0,.45)";tctx.shadowBlur=fs*.18;tctx.shadowOffsetY=fs*.02;
+  tctx.textAlign="left";const x0=W/2-m.width/2,xw=tctx.measureText("X").width;
+  const gx=tctx.createLinearGradient(x0,base-m.actualBoundingBoxAscent,x0+xw,base);gx.addColorStop(0,"#5f8bff");gx.addColorStop(1,"#1f4fe6");
+  tctx.fillStyle=gx;tctx.fillText("X",x0,base);          // the X carries the brand blue
+  tctx.fillStyle="#fff";tctx.fillText("Steer",x0+xw,base);
+  tctx.shadowColor="transparent";
+  cover.style.setProperty("--ty",(base+m.actualBoundingBoxDescent+fs*.16)+"px");
   G={W,H,cw,ch,cells};lastV=-1;
 }
 function src(){return vid.readyState>=2&&!vid.error?vid:(pst.complete&&pst.naturalWidth?pst:null)}
@@ -1846,21 +1883,18 @@ const m=location.search.match(/rw=([\d.]+)/);if(m){paused=true;v.addEventListene
 </script>
 <script>
 /* ---------- cue -> behavior rows ---------- */
-(()=>{const $=id=>document.getElementById(id),V="assets/videos/rows/";
+(()=>{const $=id=>document.getElementById(id),V="assets/videos/rows/";if(!$("cvrows"))return;
 const T={tell:"var(--tell)",show:"var(--show)",try:"var(--try)"};
 const ROWS=[
- {k:"tell",tag:"Instruct · Rebind",pf:"RoboCasa365",what:"Same mug, two destinations.",sep:"vs",
-  a:{l:"CUE A",t:"Put the mug in the cabinet.",v:"rc_rebind_mug_cabinet_to_drawer-cab.mp4",s:"4.3×"},
-  b:{l:"CUE B",t:"Put the mug in the drawer.",v:"rc_rebind_mug_cabinet_to_drawer-drawer.mp4",s:"3.6×"}},
- {k:"tell",tag:"Instruct · Rebind",pf:"RoboCasa365",what:"The mug can go somewhere it never went in training.",sep:"vs",
-  a:{l:"CUE A",t:"Put the mug in the cabinet.",v:"rc_rebind_mug_coffee_to_cabinet-cab.mp4",s:"2.8×"},
-  b:{l:"CUE B",t:"Put the mug under the coffee machine dispenser.",v:"rc_rebind_mug_coffee_to_cabinet-coffee.mp4",s:"3.2×"}},
- {k:"tell",tag:"Instruct · Spatial",pf:"RoboCasa365",what:"Three identical bowls; position decides which one.",sep:"vs",
-  a:{l:"CUE A",t:"Put the leftmost bowl in the cabinet.",v:"rc_spatial_three_bowls_middle-leftmost.mp4",s:"3.6×"},
-  b:{l:"CUE B",t:"Put the middle bowl in the cabinet.",v:"rc_spatial_three_bowls_middle-middle.mp4",s:"2.3×"}},
  {k:"tell",tag:"Instruct · Semantic",pf:"RoboCasa365",what:"A word the policy never heard in training.",sep:"vs",
   a:{l:"CUE A",t:"Put the apple in the cabinet.",v:"rc_semantic-lobster-apple.mp4",s:"1.7×"},
   b:{l:"CUE B",t:"Put the lobster in the cabinet.",v:"rc_semantic-lobster-novel.mp4",s:"3.0×"}},
+ {k:"tell",tag:"Instruct · Spatial",pf:"RoboCasa365",what:"Three identical bowls; position decides which one.",sep:"vs",
+  a:{l:"CUE A",t:"Put the leftmost bowl in the cabinet.",v:"rc_spatial_three_bowls_middle-leftmost.mp4",s:"3.6×"},
+  b:{l:"CUE B",t:"Put the middle bowl in the cabinet.",v:"rc_spatial_three_bowls_middle-middle.mp4",s:"2.3×"}},
+ {k:"tell",tag:"Instruct · Rebind",pf:"RoboCasa365",what:"Same mug, two destinations.",sep:"vs",
+  a:{l:"CUE A",t:"Put the mug in the cabinet.",v:"rc_rebind_mug_cabinet_to_drawer-cab.mp4",s:"4.3×"},
+  b:{l:"CUE B",t:"Put the mug in the drawer.",v:"rc_rebind_mug_cabinet_to_drawer-drawer.mp4",s:"3.6×"}},
  {k:"tell",tag:"Instruct · Motion",pf:"RoboCasa365",what:"The default motion fails; the cue says how to move.",sep:"·",
   a:{l:"GRASP",t:"Pick up the sideways mug by its handle and put it in the cabinet.",v:"rc_motion_sideways_mug-A.mp4",s:"3.2×"},
   b:{l:"PATH",t:"Move the bowl around the barrier and put it in the cabinet.",v:"rc_motion_cabinet_detour-A.mp4",s:"3.2×"}},
@@ -1870,12 +1904,19 @@ const ROWS=[
  {k:"show",tag:"Imitate · Target",pf:"RoboCasa365",what:"A third-person human video names the object and where it goes.",sep:"→",
   a:{l:"CUE",t:"A person moves the white bowl from the counter into the sink.",v:"../imitate/rc365_sink_human3p.mp4",s:"1×"},
   b:{l:"ROBOT",t:"The same task in the robot's own data: bowl into the sink.",v:"../imitate/rc365_sink_robot.mp4",s:"1×",fit:1}},
- {k:"tell",tag:"Instruct · Visual primitives",pf:"Real · Astribot S1",what:"The same cue format carries over to a real robot.",sep:"→",
+ {k:"tell",tag:"Instruct · Real",pf:"Astribot S1",what:"The same cue format carries over to a real robot.",sep:"→",
   a:{l:"CUE",t:"Put the bowl into the microwave.",img:"assets/videos/real/i14_cue2.jpg"},
   b:{l:"ROBOT",t:"Real episode, this sub-stage.",v:"../real/i14.mp4#t=7,17.5",s:"1×"}},
 ];
 const cell=(c,x)=>`<figure class="cvc"><figcaption><b>${x.l}</b><span>${x.t}</span></figcaption><div class="v">${x.img?`<img src="${x.img}" alt="" loading="lazy">`:`<video muted loop playsinline preload="none" data-src="${V+x.v}"${x.fit?' style="object-fit:contain"':""}></video>`}${x.s?`<span class="spd">${x.s}</span>`:""}</div></figure>`;
-$("cvrows").innerHTML=ROWS.map(r=>`<div class="cvr" style="--c:${T[r.k]}"><div class="m"><span class="tag"><i></i>${r.tag}</span><span class="pf">${r.pf}</span><p class="what">${r.what}</p></div>${cell(r.k,r.a)}<span class="sep ${r.sep==="→"?"arrow":""}">${r.sep}</span>${cell(r.k,r.b)}</div>`).join("");
+$("cvrows").innerHTML=ROWS.map(r=>`<article class="cvr" style="--c:${T[r.k]}"><div class="m"><span class="tag"><i></i>${r.tag}</span><span class="pf">${r.pf}</span></div><p class="what">${r.what}</p><div class="pair">${cell(r.k,r.a)}<span class="sep ${r.sep==="→"?"arrow":""}">${r.sep}</span>${cell(r.k,r.b)}</div></article>`).join("");
+{const sc=$("cvrows"),cards=[...sc.children],dots=$("cvdots");
+ dots.innerHTML=cards.map((c,i)=>`<button type="button" aria-label="Example ${i+1}" style="--c:${c.style.getPropertyValue("--c")}"></button>`).join("");
+ const go=i=>{i=Math.max(0,Math.min(cards.length-1,i));sc.scrollTo({left:cards[i].offsetLeft-sc.offsetLeft,behavior:"smooth"})};
+ const cur=()=>{let b=0,d=1e9;cards.forEach((c,i)=>{const x=Math.abs(c.offsetLeft-sc.offsetLeft-sc.scrollLeft);if(x<d){d=x;b=i}});return b};
+ const mark=()=>{const k=cur();[...dots.children].forEach((d,i)=>d.setAttribute("aria-current",i===k));$("cvprev").disabled=sc.scrollLeft<4;$("cvnext").disabled=sc.scrollLeft>sc.scrollWidth-sc.clientWidth-4};
+ [...dots.children].forEach((d,i)=>d.onclick=()=>go(i));$("cvprev").onclick=()=>go(cur()-1);$("cvnext").onclick=()=>go(cur()+1);
+ sc.addEventListener("scroll",()=>requestAnimationFrame(mark),{passive:true});mark();}
 const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.src=v.dataset.src}v.play().catch(()=>{})}else v.pause()}),{rootMargin:"120px 0px"});
 document.querySelectorAll("#cvrows video").forEach(v=>{v.addEventListener("loadeddata",()=>{const m=v.dataset.src.match(/#t=([\d.]+),([\d.]+)/);if(m){v.currentTime=+m[1];v.ontimeupdate=()=>{if(v.currentTime>=+m[2]||v.currentTime<+m[1]-.5)v.currentTime=+m[1]}}});io.observe(v)});
 })();
@@ -1927,6 +1968,14 @@ gs.forEach((g,i)=>{g.addEventListener("mouseenter",()=>hi(i));g.addEventListener
 document.getElementById("mx").addEventListener("mouseover",e=>{const b=e.target.closest("button.sp");if(!b)return;const i=segs.findIndex(s=>s.ring&&s.name===b.dataset.s);if(i>=0)hi(i)});
 document.getElementById("mx").addEventListener("mouseleave",()=>hi(null));
 })();
+</script>
+<script>
+/* left rail: appears once the cover is gone, highlights the section in view */
+(()=>{const toc=document.getElementById("rail");if(!toc)return;const cover=document.getElementById("cover");
+const links=[...toc.querySelectorAll("a")],secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+const upd=()=>{const y=innerHeight*.35;const first=document.getElementById("top");toc.classList.toggle("show",!!first&&first.getBoundingClientRect().top<innerHeight*.5);
+  let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});links.forEach((a,i)=>a.classList.toggle("on",i===k))};
+addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();})();
 </script>
 </body>
 </html>
