@@ -1232,7 +1232,7 @@ const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- links ---------- */
 const ICON={paper:'<path d="M6 3h8l4 4v14H6z M14 3v4h4"/>',hf:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5c1 1.4 2.1 2 3.5 2s2.5-.6 3.5-2M9 10h.01M15 10h.01"/>',git:'<path d="M9 19c-4 1.5-4-2-6-2.5m12 5v-3.9a3.4 3.4 0 0 0-1-2.6c3.2-.4 6.5-1.6 6.5-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.8s-1.2-.4-3.9 1.4a13.4 13.4 0 0 0-7 0C6.3 1.8 5.1 2.2 5.1 2.2a5 5 0 0 0-.1 3.8A5.4 5.4 0 0 0 3.5 9.8c0 5.4 3.3 6.6 6.5 7a3.4 3.4 0 0 0-1 2.6V23"/>',quote:'<path d="M7 7h4v4H7zm0 4c0 3-1 5-3 6m11-10h4v4h-4zm0 4c0 3-1 5-3 6"/>'};
-const LINKS=[["Paper","#","paper"],["Data","#","hf"],["GitHub","#","git"],["Model","#","hf"],["BibTeX","#cite","quote"]];
+const LINKS=[["Paper","#","paper"],["Data","#","hf"],["GitHub","#","git"],["Model","#","hf"]];
 $("links").innerHTML=LINKS.map(([l,u,i])=>`<a class="btn" href="${u}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICON[i]}</svg>${l}</a>`).join("");
 
 /* ---------- hero rig ---------- */
