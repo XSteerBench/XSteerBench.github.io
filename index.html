@@ -1884,7 +1884,7 @@ document.querySelectorAll("#cvrows video").forEach(v=>{v.addEventListener("loade
 /* ---------- benchmark donut + embodiments ---------- */
 (()=>{const $=id=>document.getElementById(id),IMG="assets/images/robots/";
 const ARMS=[["franka","Franka Panda","7-DoF"],["piper","AgileX PiPER","6-DoF"],["kinova","Kinova Gen3","7-DoF"],["ur5e","UR5e","6-DoF"],["ur10e","UR10e","6-DoF"],["bimanual","Bimanual","RoboTwin · RoboDojo"],["g1","Unitree G1","humanoid",1],["gr1","Fourier GR-1","humanoid",1],["gr3","Fourier GR-3","humanoid",1]];
-const HANDS=[["robotiq","Robotiq 2F-85","parallel"],["umi","UMI gripper","parallel"],["barrett","BarrettHand","3 fingers"],["dclaw","D'Claw","3 fingers"],["allegro","Allegro","4 fingers"],["leap","LEAP Hand","4 fingers"],["inspire","Inspire","5 fingers"],["ability","Ability Hand","5 fingers"],["schunk","Schunk SVH","5 fingers"],["sharpa","Sharpa Wave","5 fingers · 22 DoF"]];
+const HANDS=[["robotiq","Robotiq 2F-85","parallel"],["umi","UMI gripper","parallel"],["barrett","BarrettHand","3 fingers"],["dclaw","D'Claw","3 fingers"],["allegro","Allegro","4 fingers"],["leap","LEAP Hand","4 fingers"],["inspire","Inspire","5 fingers"],["ability","Ability Hand","5 fingers"],["schunk","Schunk SVH","5 fingers"],["sharpa","Sharpa Wave","5 fingers"]];
 const fig=([k,n,d,t],i)=>`<figure class="rb${t?" tall":""}" style="transition-delay:${i*55}ms"><div class="im"><img src="${IMG+k}.png" alt="${n}" loading="lazy"></div><figcaption><b>${n}</b><small>${d}</small></figcaption></figure>`;
 $("barms").innerHTML=ARMS.map(fig).join("");
 $("bhands").innerHTML=HANDS.slice(0,6).map(fig).join("");$("bhands2").innerHTML=HANDS.slice(6).map((h,i)=>fig(h,i+6)).join("");
