@@ -681,6 +681,54 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 .rail a:focus-visible{outline:2px solid var(--tell);outline-offset:2px}
 @media(max-width:1359px){.rail{display:none}}
 </style>
+<style>
+/* steering in action */
+.sa{margin-top:8px}
+.sa-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.sa-t{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--bg);transition:border-color .25s,background .25s}
+.sa-t i{grid-row:1/3;width:10px;height:10px;border-radius:50%;background:var(--c)}
+.sa-t b{font:600 16px/1.2 Inter,sans-serif;color:var(--ink)}
+.sa-t small{font-size:12.5px;color:var(--mute)}
+.sa-t[aria-selected=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--bg))}
+.sa-t:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.sa-stage{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;padding:14px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.sa-vid{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0c1222}
+.sa-vid>video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.sa-cue{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .45s ease;pointer-events:none}
+.sa-cue.on{opacity:1}
+.sa-pip{position:absolute;left:12px;top:12px;width:100%;height:100%;transform-origin:top left;transition:width .7s cubic-bezier(.2,.8,.2,1),height .7s cubic-bezier(.2,.8,.2,1),left .7s,top .7s;border-radius:10px;overflow:hidden;display:none;background:#0c1222;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.sa-pip video{width:100%;height:100%;object-fit:cover;display:block}
+.sa-pip span{position:absolute;left:8px;bottom:8px;padding:3px 8px;border-radius:6px;background:rgba(10,14,24,.72);color:#fff;font:600 10.5px/1.3 "JetBrains Mono",monospace;letter-spacing:.04em}
+.sa[data-k=show] .sa-pip{display:block}
+.sa-pip.full{left:0;top:0;width:100%;height:100%;border-radius:0}
+.sa-pip:not(.full){width:34%;height:34%}
+.sa-try{position:absolute;inset:0;display:none;grid-template-columns:repeat(3,1fr);gap:12px;align-content:center;padding:22px;background:linear-gradient(160deg,#1a1410,#0c1222)}
+.sa[data-k=try] .sa-try{display:grid}
+.sa-try .st{display:grid;gap:6px;align-content:start;padding:16px;border-radius:12px;border:1px dashed rgba(255,255,255,.22);color:#e9edf5;opacity:.35;transition:opacity .5s}
+.sa-try .st.on{opacity:1;border-style:solid;border-color:color-mix(in srgb,var(--try) 70%,transparent)}
+.sa-try .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--try);color:#fff;font:700 13px Inter,sans-serif}
+.sa-try b{font:600 15px Inter,sans-serif}
+.sa-try small{font-size:12.5px;line-height:1.45;color:#b9c1d3}
+.sa-try em{font:600 11px "JetBrains Mono",monospace;font-style:normal}
+.sa-try .no{color:#ff7b6b}.sa-try .ok{color:#5be3a8}
+.sa-try .soon{grid-column:1/-1;margin:4px 0 0;text-align:center;font:500 12px "JetBrains Mono",monospace;color:#8f9ab3}
+.sa-cap{position:absolute;left:12px;right:12px;bottom:12px;padding:9px 12px;border-radius:10px;background:rgba(10,14,24,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;font:500 14px/1.35 Inter,sans-serif;opacity:0;transform:translateY(6px);transition:opacity .35s,transform .35s}
+.sa-cap.on{opacity:1;transform:none}
+.sa-cap b{font:600 10.5px "JetBrains Mono",monospace;letter-spacing:.06em;color:color-mix(in srgb,var(--c) 55%,#fff);margin-right:8px}
+.sa-tag{position:absolute;right:12px;top:12px;padding:3px 8px;border-radius:6px;background:rgba(10,14,24,.72);color:#fff;font:600 10.5px/1.3 "JetBrains Mono",monospace}
+.sa-ok{position:absolute;left:50%;top:50%;translate:-50% -50%;padding:10px 18px;border-radius:99px;background:rgba(16,160,110,.92);color:#fff;font:600 15px Inter,sans-serif;opacity:0;scale:.9;transition:opacity .35s,scale .35s}
+.sa-ok.on{opacity:1;scale:1}
+.sa-side{display:flex;flex-direction:column;gap:10px;min-width:0}
+.sa-k{margin:2px 0 0;font:600 11px/1 "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.sa-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.sa-list li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-size:14px;line-height:1.4;color:var(--mute);transition:border-color .3s,color .3s,background .3s}
+.sa-list li .d{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 11px Inter,sans-serif;color:var(--c);background:color-mix(in srgb,var(--c) 12%,var(--bg))}
+.sa-list li.on{border-color:var(--c);color:var(--ink);background:color-mix(in srgb,var(--c) 6%,var(--bg))}
+.sa-list li.done .d{background:var(--c);color:#fff}
+.sa-list li small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.sa-src{margin:auto 0 0;font:500 11.5px/1.4 "JetBrains Mono",monospace;color:var(--mute)}
+@media(max-width:760px){.sa-stage{grid-template-columns:1fr}.sa-tabs small{display:none}.sa-try{grid-template-columns:1fr;gap:6px;padding:12px}.sa-try small{display:none}}
+</style>
 </head>
 <body>
 
@@ -713,7 +761,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
   <ol>
     <li><a href="#top">Overview</a></li>
     <li><a href="#cues">Three ways to steer</a></li>
-    <li><a href="#demo">Steer it yourself</a></li>
+    <li><a href="#demo">Steering in action</a></li>
     <li><a href="#benchmark">Task design</a></li>
     <li><a href="#pipeline">How cues are built</a></li>
     <li><a href="#findings">What we found</a></li>
@@ -784,7 +832,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 </div></section>
 -->
 
-<section class="band tight" id="demo"><div class="wrap">
+<section class="band tight" id="demo-old" hidden><!-- old "Steer it yourself" animation, hidden for now --><div class="wrap">
   <div class="head"><h2>Steer it yourself</h2><p class="lede">The policy was trained to put the mug in the cabinet. Pick a track and a cue, and watch the same robot, from the same start, put the mug in the drawer instead.</p></div>
   <div class="rigbox">
   <div class="cbar"><div class="tracks" id="tracks" role="tablist" aria-label="Track"></div><div class="subs" id="subs" role="group" aria-label="Cue"></div></div>
@@ -979,6 +1027,37 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
       <div class="dest" id="dest"></div>
     </aside>
   </div>
+  </div>
+</div></section>
+<section class="band tight" id="demo"><div class="wrap">
+  <div class="head"><h2>Steering in action</h2><p class="lede">One episode per track: on the right, the cue the policy receives; on the left, the robot completing the task by following it.</p></div>
+  <div class="sa" id="sa">
+    <div class="sa-tabs" role="tablist" aria-label="Track">
+      <button type="button" role="tab" class="sa-t" data-k="tell" style="--c:var(--tell)" aria-selected="true"><i></i><b>Instruct</b><small>told, step by step</small></button>
+      <button type="button" role="tab" class="sa-t" data-k="show" style="--c:var(--show)" aria-selected="false"><i></i><b>Imitate</b><small>shown by a human</small></button>
+      <button type="button" role="tab" class="sa-t" data-k="try" style="--c:var(--try)" aria-selected="false"><i></i><b>Iterate</b><small>learns from its failure</small></button>
+    </div>
+    <div class="sa-stage" id="saStage">
+      <div class="sa-vid">
+        <video id="saV" muted playsinline preload="none"></video>
+        <img id="saCue" class="sa-cue" alt="">
+        <div class="sa-pip" id="saPip"><video id="saH" muted playsinline preload="none"></video><span>Human demo · other layout</span></div>
+        <div class="sa-try" id="saTry">
+          <div class="st"><span class="n">1</span><b>Attempt 1</b><small>The grasp slips; the mug falls back.</small><em class="no">✕ failed</em></div>
+          <div class="st"><span class="n">↻</span><b>Memory</b><small>Its own rollout and outcome are fed back as the cue.</small></div>
+          <div class="st"><span class="n">2</span><b>Attempt 2</b><small>Grasps the handle instead, and succeeds.</small><em class="ok">✓ success</em></div>
+          <p class="soon">Iterate episodes are being recorded; this panel will play one here.</p>
+        </div>
+        <div class="sa-cap" id="saCap"></div>
+        <span class="sa-tag" id="saTag"></span>
+        <span class="sa-ok" id="saOk">✓ Task complete</span>
+      </div>
+      <aside class="sa-side">
+        <p class="sa-k">What the policy receives</p>
+        <ol class="sa-list" id="saList"></ol>
+        <p class="sa-src" id="saSrc"></p>
+      </aside>
+    </div>
   </div>
 </div></section>
 
@@ -1976,6 +2055,50 @@ const links=[...toc.querySelectorAll("a")],secs=links.map(a=>document.querySelec
 const upd=()=>{const y=innerHeight*.35;const first=document.getElementById("top");toc.classList.toggle("show",!!first&&first.getBoundingClientRect().top<innerHeight*.5);
   let k=0;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<y)k=i});links.forEach((a,i)=>a.classList.toggle("on",i===k))};
 addEventListener("scroll",upd,{passive:true});addEventListener("resize",upd);upd();})();
+</script>
+<script>
+/* ---------- steering in action ---------- */
+(()=>{const $=id=>document.getElementById(id),root=$("sa");if(!root)return;
+const V=$("saV"),H=$("saH"),pip=$("saPip"),cue=$("saCue"),cap=$("saCap"),ok=$("saOk"),list=$("saList"),tag=$("saTag"),src=$("saSrc"),tries=[...root.querySelectorAll(".sa-try .st")];
+const RMs=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const R="assets/videos/real/",I="assets/videos/imitate/";
+const TR={
+ tell:{video:R+"i14.mp4",rate:1.6,tag:"Real · Astribot S1",src:"Real episode. At the start of each sub-stage the policy gets its instruction and the first frame with visual primitives drawn on it.",
+  segs:[{a:.4,b:6,t:"Open the microwave door",cue:R+"i14_cue1.jpg"},{a:7,b:17.5,t:"Put the bowl into the microwave",cue:R+"i14_cue2.jpg"},{a:19.43,b:26.1,t:"Close the microwave door",cue:R+"i14_cue3.jpg"}]},
+ show:{video:I+"rc365_sink_robot.mp4",human:I+"rc365_sink_human3p.mp4",rate:1.4,tag:"Sim · RoboCasa365",src:"The cue is a third-person video of a person doing the task in another kitchen layout. No instruction is given.",
+  items:[{t:"Human-hand video",s:"A person puts the white bowl into the sink, recorded elsewhere"},{t:"No language instruction",s:"What to move and where comes from the video alone"}]},
+ try:{tag:"Iterate · coming soon",src:"Retries get the robot's own failed rollout and outcome. Scored against a blind retry with no trace.",
+  items:[{t:"Attempt 1, failed",s:"Its own rollout and outcome"},{t:"Memory of the failure",s:"Fed back as the cue for the retry"},{t:"Attempt 2",s:"Must change what it does to succeed"}]}};
+let K="tell",raf=0,vis=false,seg=-1,cueT=0,phase="",okT=0,tryT=0;
+const li=(x,i)=>`<li data-i="${i}"><span class="d">${i+1}</span><span>${x.t}${x.s?`<small>${x.s}</small>`:""}</span></li>`;
+function set(k){K=k;cancelAnimationFrame(raf);raf=0;root.dataset.k=k;root.style.setProperty("--c",`var(--${k})`);
+  root.querySelectorAll(".sa-t").forEach(b=>b.setAttribute("aria-selected",b.dataset.k===k));
+  const T=TR[k];tag.textContent=T.tag;src.textContent=T.src;seg=-1;okT=0;tryT=performance.now();
+  list.innerHTML=(T.segs||T.items).map(li).join("");cap.classList.remove("on");cue.classList.remove("on");ok.classList.remove("on");
+  V.pause();H.pause();
+  if(T.video){V.style.display="";if(V.dataset.s!==T.video){V.src=T.video;V.dataset.s=T.video}V.playbackRate=T.rate||1;try{V.currentTime=0}catch(e){}}else{V.removeAttribute("src");V.dataset.s="";V.style.display="none"}
+  if(k==="show"){if(H.dataset.s!==T.human){H.src=T.human;H.dataset.s=T.human}try{H.currentTime=0}catch(e){}phase="human";pip.classList.add("full");H.playbackRate=1;mark(0)}
+  go()}
+function mark(i,done){[...list.children].forEach((l,j)=>{l.classList.toggle("on",j===i);l.classList.toggle("done",done?j<=i:j<i)})}
+function capOn(lbl,t){cap.innerHTML=`<b>${lbl}</b>${t}`;cap.classList.add("on")}
+function tick(now){const T=TR[K];
+  if(K==="tell"){const t=V.currentTime,i=T.segs.findIndex(s=>t>=s.a-.05&&t<s.b);
+    if(i>=0&&i!==seg){seg=i;cue.src=T.segs[i].cue;cue.classList.add("on");cueT=now;V.pause();capOn(`SUB-STAGE ${i+1}/${T.segs.length}`,T.segs[i].t);mark(i)}
+    if(cue.classList.contains("on")&&now-cueT>(RMs?600:1500)){cue.classList.remove("on");if(vis)V.play().catch(()=>{})}
+    if(V.ended||t>=T.segs[T.segs.length-1].b-.15){if(!okT){okT=now;ok.classList.add("on");mark(T.segs.length-1,true);V.pause()}else if(now-okT>2200){set("tell");return}}}
+  if(K==="show"){
+    if(phase==="human"&&(H.ended||H.currentTime>=H.duration-.1)&&H.duration){phase="robot";pip.classList.remove("full");mark(1);capOn("ROBOT","Bowl from the counter into the sink, in its own layout");V.currentTime=0;if(vis)V.play().catch(()=>{});H.currentTime=0;H.loop=true;if(vis)H.play().catch(()=>{})}
+    if(phase==="human"&&!cap.classList.contains("on")&&H.currentTime>.2)capOn("CUE","A person demonstrates the task");
+    if(phase==="robot"&&(V.ended||(V.duration&&V.currentTime>=V.duration-.2))){if(!okT){okT=now;ok.classList.add("on");mark(1,true);V.pause()}else if(now-okT>2200){H.loop=false;set("show");return}}}
+  if(K==="try"){const p=((now-tryT)/1700)%4|0;tries.forEach((d,i)=>d.classList.toggle("on",i<=p&&p<3||p===3));mark(Math.min(p,2),p>=3)}
+  raf=vis?requestAnimationFrame(tick):0}
+function go(){if(!vis)return;const T=TR[K];
+  if(K==="show"&&phase==="human")H.play().catch(()=>{});else if(T.video&&!cue.classList.contains("on"))V.play().catch(()=>{});
+  if(!raf)raf=requestAnimationFrame(tick)}
+root.querySelectorAll(".sa-t").forEach(b=>b.onclick=()=>set(b.dataset.k));
+new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis){if(!V.dataset.s&&TR[K].video)set(K);else go()}else{V.pause();H.pause();cancelAnimationFrame(raf);raf=0}},{threshold:.25}).observe(root);
+root.dataset.k=K;root.style.setProperty("--c","var(--tell)");list.innerHTML=TR.tell.segs.map(li).join("");tag.textContent=TR.tell.tag;src.textContent=TR.tell.src;
+})();
 </script>
 </body>
 </html>
