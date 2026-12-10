@@ -588,22 +588,24 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 @media(max-width:640px){.cvr{flex-basis:92%;padding:14px}.cvr .pair{grid-template-columns:1fr 1fr}.cvr .sep{display:none}}
 
 /* benchmark stage */
-.bstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr) minmax(0,1fr);gap:clamp(12px,2vw,32px);align-items:start;margin:10px 0 34px}
+.bstage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr);gap:clamp(12px,1.8vw,28px);align-items:start;margin:10px 0 34px}
 .bpanel h3{font:500 clamp(20px,1.8vw,26px)/1.1 "EB Garamond",Georgia,serif;letter-spacing:-.005em;margin:0 0 18px}
 .bpanel:last-child h3{text-align:right}
 .bgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 10px}
 .bgrid.hands .wide{grid-column:span 1}
 .rb{margin:0;display:grid;justify-items:center;gap:6px;text-align:center;opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1)}
 .bstage.in .rb{opacity:1;transform:none}
-.rb .im{height:clamp(64px,6.4vw,92px);display:flex;align-items:flex-end;justify-content:center;width:100%}
+.rb .im{height:84px;display:flex;align-items:flex-end;justify-content:center;width:100%}
 .rb img{display:block;max-height:100%;max-width:100%;width:auto;height:auto;object-fit:contain;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .rb:hover img{transform:translateY(-4px) scale(1.06)}
-.rb.tall .im{height:clamp(104px,10vw,150px)}
+.rb.tall .im{height:140px}
 .rb b{font:600 12.5px/1.15 Inter,sans-serif;color:var(--ink);white-space:nowrap}
-.rb small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px}
-.bgrid4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.bdonut{display:grid;justify-items:center;gap:6px;position:relative}
-#donut{width:100%;max-width:470px;overflow:visible}
+.rb small{display:block;font-size:11.5px;color:var(--mute);margin-top:2px;white-space:nowrap}
+.bgrid4{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:6px}
+.bgrid4 .rb b{font-size:11.5px;letter-spacing:-.01em}
+.bgrid4 .rb small{font-size:11px}
+.bdonut{display:grid;justify-items:center;gap:10px;position:relative;align-self:center}
+#donut{width:112%;max-width:520px;margin:0 -6%;overflow:visible}
 #donut path{cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s,filter .3s;stroke:#fff;stroke-width:2.5;stroke-linejoin:round}
 #donut g.seg.dim path{opacity:.35}
 #donut g.seg.hot path{filter:drop-shadow(0 6px 10px rgba(12,18,34,.25))}
@@ -2003,8 +2005,8 @@ document.querySelectorAll("#cvrows video").forEach(v=>{v.addEventListener("loade
 <script>
 /* ---------- benchmark donut + embodiments ---------- */
 (()=>{const $=id=>document.getElementById(id),IMG="assets/images/robots/";
-const ARMS=[["franka","Franka Panda","7-DoF"],["piper","AgileX PiPER","6-DoF"],["kinova","Kinova Gen3","7-DoF"],["ur5e","UR5e","6-DoF"],["ur10e","UR10e","6-DoF"],["bimanual","Bimanual","RoboTwin · RoboDojo"],["g1","Unitree G1","humanoid",1],["gr1","Fourier GR-1","humanoid",1],["gr3","Fourier GR-3","humanoid",1]];
-const HANDS=[["robotiq","Robotiq 2F-85","parallel"],["umi","UMI gripper","parallel"],["barrett","BarrettHand","3 fingers"],["dclaw","D'Claw","3 fingers"],["allegro","Allegro","4 fingers"],["leap","LEAP Hand","4 fingers"],["inspire","Inspire","5 fingers"],["ability","Ability Hand","5 fingers"],["schunk","Schunk SVH","5 fingers"],["sharpa","Sharpa Wave","5 fingers"]];
+const ARMS=[["franka","Franka Panda","7-DoF"],["piper","AgileX PiPER","6-DoF"],["kinova","Kinova Gen3","7-DoF"],["ur5e","UR5e","6-DoF"],["ur10e","UR10e","6-DoF"],["bimanual","Bimanual","dual-arm"],["g1","Unitree G1","humanoid",1],["gr1","Fourier GR-1","humanoid",1],["gr3","Fourier GR-3","humanoid",1]];
+const HANDS=[["robotiq","Robotiq 2F-85","parallel"],["umi","UMI gripper","parallel"],["barrett","BarrettHand","3 fingers"],["dclaw","D'Claw","3 fingers"],["allegro","Allegro","4 fingers"],["leap","LEAP Hand","4 fingers"],["inspire","Inspire","5 fingers",1],["ability","Ability Hand","5 fingers",1],["schunk","Schunk SVH","5 fingers",1],["sharpa","Sharpa Wave","5 fingers",1]];
 const fig=([k,n,d,t],i)=>`<figure class="rb${t?" tall":""}" style="transition-delay:${i*55}ms"><div class="im"><img src="${IMG+k}.png" alt="${n}" loading="lazy"></div><figcaption><b>${n}</b><small>${d}</small></figcaption></figure>`;
 $("barms").innerHTML=ARMS.map(fig).join("");
 $("bhands").innerHTML=HANDS.slice(0,6).map(fig).join("");$("bhands2").innerHTML=HANDS.slice(6).map((h,i)=>fig(h,i+6)).join("");
@@ -2022,7 +2024,7 @@ const segs=[];let a=START;
 D.forEach(([tn,cv,hex,sp])=>{const ta=a;sp.forEach(([n,v,ab],j)=>{const da=v/TOT*360;segs.push({ring:1,track:tn,name:n,ab:ab||n,v,a0:a,a1:a+da,fill:mix(hex,.18+j*.13),hex});a+=da});segs.push({ring:0,track:tn,name:tn,v:sp.reduce((x,y)=>x+y[1],0),a0:ta,a1:a,fill:hex,hex})});
 const svg=$("donut");
 svg.innerHTML=segs.map((g,i)=>`<g class="seg" data-i="${i}" data-track="${g.track}" data-name="${g.name}"><path fill="${g.fill}"/></g>`).join("")+
- segs.map((g,i)=>{const m=(g.a0+g.a1)/2,r=g.ring?(R2+R3)/2:(R0+R1)/2+4,[x,y]=pol(r,m),narrow=(g.a1-g.a0)<14;
+ segs.map((g,i)=>{const m=(g.a0+g.a1)/2,r=g.ring?(R2+R3)/2:(R0+R1)/2,[x,y]=pol(r,m),narrow=(g.a1-g.a0)<14;
   if(!g.ring)return`<text class="lb tl" data-i="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" opacity="0"><tspan x="${x.toFixed(1)}" dy="-.55em">${g.name}</tspan><tspan x="${x.toFixed(1)}" dy="1.2em" class="n">${g.v.toLocaleString()}</tspan></text>`;
   if(narrow){const mm=((m%360)+360)%360,r2=mm<180?mm-90:mm-270;return`<text class="lb" data-i="${i}" x="0" y="0" opacity="0" transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(r2).toFixed(1)})" style="font-size:10.5px">${g.ab} ${g.v}</text>`}
   return`<text class="lb" data-i="${i}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" opacity="0"><tspan x="${x.toFixed(1)}" dy="-.5em">${g.ab}</tspan><tspan x="${x.toFixed(1)}" dy="1.2em" class="n">${g.v}</tspan></text>`}).join("")+
