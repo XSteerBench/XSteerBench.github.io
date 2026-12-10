@@ -1071,7 +1071,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
       <div class="bgrid c3" id="barms"></div>
     </div>
     <div class="bdonut">
-      <svg id="donut" viewBox="-210 -210 420 420" role="img" aria-label="2,020 tasks: Instruct 1,100, Imitate 720, Iterate 200"></svg>
+      <svg id="donut" viewBox="-210 -210 420 420" role="img" aria-label="2,000+ tasks: Instruct 1,100, Imitate 720, Iterate 200"></svg>
       <p class="btag"><span>One cue interface</span> <i>·</i> <span>any policy</span> <i>·</i> <span>any embodiment</span></p>
     </div>
     <div class="bpanel">
@@ -2033,9 +2033,9 @@ const paths=[...svg.querySelectorAll("g.seg path")],labels=[...svg.querySelector
 const draw=p=>{const sweep=START+360*p;segs.forEach((g,i)=>{const q=g.ring?Math.max(0,Math.min(1,(p-.12)/.88)):p,S=START+360*q;paths[i].setAttribute("d",arc(g.ring?R2:R0,g.ring?R3:R1,g.a0,Math.min(g.a1,S)))})};
 draw(0);
 const ctr=$("dctr"),ctl=$("dctl");let shown=false;
-const setCenter=(n,l,c)=>{ctr.textContent=n.toLocaleString();ctl.textContent=l;ctr.style.fill=c||"";};
+const setCenter=(n,l,c)=>{ctr.textContent=n===TOT?"2,000+":n.toLocaleString();ctl.textContent=l;ctr.style.fill=c||"";};
 const run=()=>{if(shown)return;shown=true;$("bstage").classList.add("in");const RM=matchMedia("(prefers-reduced-motion: reduce)").matches,T0=performance.now(),DUR=RM?1:1500;
-  const f=now=>{const k=Math.min(1,(now-T0)/DUR),e=1-Math.pow(1-k,3);draw(e);ctr.textContent=Math.round(TOT*e).toLocaleString();
+  const f=now=>{const k=Math.min(1,(now-T0)/DUR),e=1-Math.pow(1-k,3);draw(e);ctr.textContent=Math.round(2000*e).toLocaleString();
     labels.forEach(l=>{const g=segs[+l.dataset.i];const end=(g.a1-START)/360;l.setAttribute("opacity",e>=end*.98?1:0)});
     if(k<1)requestAnimationFrame(f);else{labels.forEach(l=>l.setAttribute("opacity",1));setCenter(TOT,"tasks")}};requestAnimationFrame(f)};
 new IntersectionObserver(([e],o)=>{if(e.isIntersecting){run();o.disconnect()}},{threshold:.3}).observe($("bstage"));
