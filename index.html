@@ -196,6 +196,17 @@ button{font:inherit;color:inherit}
 .abs{max-width:860px;margin:0 auto}
 .abs p{font-size:18px;line-height:1.7;text-align:justify;hyphens:auto;-webkit-hyphens:auto}
 .abs p+p{margin-top:16px}
+.abs strong{font-weight:650;color:light-dark(#243a8f,#a9b8ff)}
+.feats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;width:min(1180px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);margin-top:44px}
+.feat{display:flex;flex-direction:column;gap:6px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in oklab,var(--ink) 2.5%,transparent);animation:featFloat 6s ease-in-out infinite;animation-delay:calc(var(--i)*-1.2s)}
+.feat svg{width:26px;height:26px;color:var(--tell);margin-bottom:4px}
+.feat b{font:700 17px/1.25 "Inter Tight",Inter,sans-serif;color:var(--ink)}
+.feat span{font-size:13.5px;line-height:1.45;color:var(--mute)}
+.feat em{font-style:normal;font-weight:600}
+.feat .t-tell{color:var(--tell)}.feat .t-show{color:var(--show)}.feat .t-try{color:var(--try)}
+@keyframes featFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.feat{animation:none}}
+@media (max-width:960px){.feats{grid-template-columns:repeat(2,1fr)}.feat:last-child{grid-column:1/-1}}
 .tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
 .tab{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--panel);font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
 .tab i{width:9px;height:9px;border-radius:50%;background:var(--c,var(--ink))}
@@ -614,7 +625,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 #donut .lb.w{fill:#fff}
 #donut .lb tspan.n{font-weight:500;font-size:11px}
 #donut .tl{font-weight:700;font-size:14px;fill:#fff}
-#donut .ctr{font:700 40px "Inter Tight",Inter,sans-serif;fill:var(--ink);letter-spacing:-.02em}
+#donut .ctr{font:700 30px "Inter Tight",Inter,sans-serif;fill:var(--ink);letter-spacing:-.02em}
 #donut .ctl{font-size:14px;fill:var(--mute);font-weight:500}
 .btag{margin:4px 0 0;text-wrap:balance;font:600 clamp(13px,1.05vw,15px)/1.4 "Inter Tight",Inter,sans-serif;color:var(--ink);text-align:center}
 .btag i{font-style:normal;color:var(--mute);margin:0 6px}
@@ -800,8 +811,14 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
   </header>
   <div class="abs">
   <div>
-    <p>Steerability is the ability of a robot policy to turn the guidance it receives into the behavior that guidance asks for. Policies now accept guidance beyond a single instruction, such as step-by-step language, visual primitives drawn on the image, demonstrations and feedback on their own failures. Whether a policy actually follows that guidance has not been systematically evaluated.</p>
-    <p>XSteer evaluates steerability the way people teach one another: telling a policy what to do (Instruct), showing it how (Imitate), and letting it learn from its own failed attempts (Iterate). Every task is built so that acting as in training is not enough, and success must come from the guidance. Built on five simulation benchmarks spanning single-arm, bimanual, mobile and humanoid robots, and validated in the real world, XSteer tests end-to-end policies, hierarchical systems and frontier agents under one protocol. Our goal is a common ground for measuring how far robots can be steered beyond what they were trained to do, toward robots that follow whatever people, or agents, ask of them.</p>
+    <p>XSteer is a benchmark designed for <strong>evaluating the steerability of robot policies</strong>, the ability to turn the guidance they receive into the behavior that guidance asks for. Policies now accept guidance far richer than a single instruction, yet whether they actually follow it has never been systematically measured. <strong>XSteer steers a policy the way people teach one another</strong>, by <strong>telling it what to do</strong>, <strong>showing it how</strong>, and <strong>letting it try</strong>. Every task is designed around the capabilities that steering requires, so a success must come from the guidance rather than the training prior alone. Evaluating end-to-end policies, hierarchical systems and frontier agents under one protocol, we find that current policies remain only weakly steerable, and no single way of steering serves every capability.</p>
+  </div>
+  <div class="feats" aria-label="Key features">
+    <div class="feat" style="--i:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M4 12h16M4 17h7"/><circle cx="18" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg><b>Three ways to steer</b><span><em class="t-tell">Instruct</em> · <em class="t-show">Imitate</em> · <em class="t-try">Iterate</em></span></div>
+    <div class="feat" style="--i:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><b>2,000+ tasks</b><span>Designed by capability, not by channel</span></div>
+    <div class="feat" style="--i:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20v-5l4-4 3 3"/><path d="M13 14l3-6"/><path d="M16 8l3-1M16 8l1 3"/><path d="M4 20h8"/></svg><b>Cross-embodiment</b><span>Single-arm, bimanual, mobile, humanoid and dexterous hands</span></div>
+    <div class="feat" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/></svg><b>One unified platform</b><span>Policies, hierarchical systems and agents, one protocol</span></div>
+    <div class="feat" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg><b>5 findings</b><span>Actionable insights for designing steerable systems</span></div>
   </div>
 </div>
 </div></section>
@@ -1111,8 +1128,8 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     <div class="ftxt">
       <span class="no">Finding 1 · Instruct</span>
       <h3>Language chains skills; visual primitives ground them.</h3>
-      <p>Sub-stage text helps a policy chain known skills into new tasks, but not find the right target. Visual primitives do ground the target: attention moves onto the object and its destination.</p>
-      <div class="big"><div><b>+32</b><span>Composition, sub-stage text</span></div><div><b>+40</b><span>Rebind, visual primitives</span></div></div>
+      <p>Sub-task text helps a policy chain known skills into new tasks, but does not help it find the right target and can even hurt. Visual primitives do ground the target: attention moves onto the object and its destination.</p>
+      <div class="big"><div><b>+12.7</b><span>Composition, sub-task text</span></div><div><b>+40</b><span>Rebind, visual primitives</span></div></div>
     </div>
     <div class="card fviz">
       <h3>Where the policy attends</h3>
@@ -1129,12 +1146,13 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     <div class="ftxt">
       <span class="no">Finding 2 · Frontier agents</span>
       <h3>Agents follow with grippers, fail with dexterous hands.</h3>
-      <p>With a closed-loop harness and prompts that state what success requires, frontier agents reach 54–75% on gripper platforms. On the GR1 humanoid, almost nothing succeeds.</p>
-      <div class="big"><div><b>54–75%</b><span>gripper platforms</span></div><div><b>6/224</b><span>GR1 episodes succeed</span></div></div>
+      <p>With a closed-loop harness and prompts that state what success requires, frontier agents reach 50–75% on gripper platforms. On the GR1 humanoid with dexterous hands, almost nothing succeeds. The harness matters too: our minimal closed-loop harness beats three open-source robot-use harnesses.</p>
+      <div class="big"><div><b>50–75%</b><span>gripper platforms</span></div><div><b>4 · 1 / 60</b><span>GR1 episodes, Astra · Opus</span></div><div><b>73%</b><span>our harness vs 58 / 25 / 24%</span></div></div>
     </div>
     <div class="card fviz chart">
-      <h3>Average success over splits (%)</h3>
-      <div class="legend"><span style="--c:var(--tell)"><i></i>GPT-6.2 Astra</span><span style="--c:var(--s2)"><i></i>Claude Opus 5.5</span></div>
+      <h3 id="f2title">Average success over splits (%)</h3>
+      <div class="frow"><div class="seg" id="f2k"></div></div>
+      <div class="legend" id="f2leg"></div>
       <div id="f2avg"></div>
     </div>
   </article>
@@ -1157,15 +1175,16 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
   <article class="finding" style="--c:var(--try)">
     <div class="ftxt">
       <span class="no">Finding 4 · Iterate</span>
-      <h3>Agents learn from failure; S1 policies don’t.</h3>
-      <p>Only the gain over a plain retry counts. Frontier agents improve on natural failures; learned S1 policies lose prior successes when given history.</p>
-      <div class="big"><div><b>27→82%</b><span>kept successes, GPT-6.2 Sol</span></div><div><b>−66</b><span>points, Long-WAM, visual memory</span></div></div>
+      <h3>Agents reuse what worked; S1 policies gain nothing.</h3>
+      <p>Remembering its own attempts makes a frontier agent succeed more often and faster, but the gain comes from reusing what worked rather than learning from what failed. End-to-end policies do not benefit from their history, and on Natural tasks it even hurts.</p>
+      <div class="big"><div><b>52→78%</b><span>GPT-6.2 Sol, recent window → plus earlier attempt</span></div><div><b>89 vs 41%</b><span>after a success vs after a failure</span></div><div><b>66→33%</b><span>π0.5 with text history, Natural</span></div></div>
     </div>
     <div class="card fviz">
-      <h3>Gain from history over a plain retry (Δ, points)</h3>
+      <h3 id="f4title">Second-attempt success by memory (%)</h3>
       <div class="tabs" role="tablist" id="f4p"></div>
+      <div class="legend" id="f4leg"></div>
       <div id="f4bars"></div>
-      <p class="note">E Execution · P Planning · N Natural. Hover a row for SR₁ and SR₂.</p>
+      <p class="note" id="f4note"></p>
     </div>
   </article>
 
@@ -1503,7 +1522,20 @@ attn();tick();
 /* ---------- Finding 2 ---------- */
 const AG={Astra:{avg:[75.4,74.2,69.4,36.6,5.0],m:[[81,80,98,70,48],[82,87,78,64,60],[80,90,94,35,48],[40,70,17,56,0],[8,17,0,0,0]]},Opus:{avg:[69.2,53.8,58.0,15.4,1.6],m:[[74,74,95,55,48],[70,67,56,52,24],[65,85,74,21,45],[10,20,25,22,0],[8,0,0,0,0]]}};
 const APL=[["LIBERO-Plus","single-arm"],["RoboCasa365","mobile"],["RoboTwin 2.0","bimanual"],["RoboDojo","bimanual"],["GR1","humanoid"]];
-hbars($("f2avg"),APL.map(([k,s],i)=>({k,s,v:[AG.Astra.avg[i],AG.Opus.avg[i]],sep:i===4?"dexterous hands":null})),["var(--tell)","var(--s2)"],100,"%");
+const HN=[["Ours (closed-loop)","var(--tell)"],["JustRUA","var(--s2)"],["Open-RUA","var(--habit)"],["ORA","color-mix(in oklab,var(--tell) 40%,transparent)"]];
+const HA=[["LIBERO-Plus","single-arm",[75,72,47,47]],["RoboCasa365","mobile",[74,44,16,0.8]],["RoboTwin 2.0","bimanual",[69,58,13,23]]];
+let f2k="ag";
+const leg=xs=>xs.map(([n,c])=>`<span style="--c:${c}"><i></i>${n}</span>`).join("");
+$("f2k").innerHTML=`<button type="button" data-k="ag" aria-pressed="true">Agents</button><button type="button" data-k="hn" aria-pressed="false">Harnesses</button>`;
+document.querySelectorAll("#f2k button").forEach(b=>b.style.cssText="all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px");
+function f2(){const ag=f2k==="ag";
+  document.querySelectorAll("#f2k button").forEach(b=>{const on=b.dataset.k===f2k;b.setAttribute("aria-pressed",on);b.style.background=on?"var(--ink)":"transparent";b.style.color=on?"var(--bg)":"var(--ink)"});
+  $("f2title").textContent=ag?"Average success over splits (%)":"Harnesses, GPT-6.2 Astra (%)";
+  if(ag){$("f2leg").innerHTML=leg([["GPT-6.2 Astra","var(--tell)"],["Claude Opus 5.5","var(--s2)"]]);
+    hbars($("f2avg"),APL.map(([k,s],i)=>({k,s,v:[AG.Astra.avg[i],AG.Opus.avg[i]],sep:i===4?"dexterous hands":null})),["var(--tell)","var(--s2)"],100,"%");}
+  else{$("f2leg").innerHTML=leg(HN);hbars($("f2avg"),HA.map(([k,s,v])=>({k,s,v})),HN.map(x=>x[1]),100,"%");}
+  $("f2avg").className="chart";watch($("f2avg"),true);}
+$("f2k").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f2k=b.dataset.k;f2()});
 
 /* ---------- Finding 3 ---------- */
 const IM={"LIBERO-Plus":{sr:[[15.3,13.8],[13.3,3.3],[2.0,0.7],[11.3,7.7]],st:[[.64,.21],[.77,.15],[null,null]]},"RoboCasa365":{sr:[[2.2,3.6],[0,2.1],[0,0],[1.0,2.0]],st:[[0,.39],[0,.41],[null,null]]},"RoboTwin 2.0":{sr:[[22.2,27.5],[4.4,7.2],[0,0],[8.9,11.6]],st:[[.41,.43],[.36,.53],[null,null]]}};
@@ -1520,11 +1552,20 @@ $("f3p").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)ret
 $("f3k").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f3k=b.dataset.k;f3()});
 
 /* ---------- Finding 4 ---------- */
-const IT={"RoboTwin 2.0":[["GPT-6.2 Sol","E",80,76,68],["GPT-6.2 Sol","P",88,100,96],["GPT-6.2 Sol","N",88,84,100],["π0.5 + text memory","N",52,68,44],["Long-WAM + text memory","N",88,90,90],["Long-WAM + visual memory","N",88,90,24]],
- "RoboCasa365":[["GPT-6.2 Sol","E",92,88,72],["GPT-6.2 Sol","P",40,55,45],["GPT-6.2 Sol","N",55,35,65],["π0.5 + text memory","N",67.5,62.5,20],["Long-WAM + text memory","N",75,70,72.5],["Long-WAM + visual memory","N",75,70,65]]};
-let f4p="RoboTwin 2.0";
+const MEM=[["Short","var(--habit)"],["Full","color-mix(in oklab,var(--try) 50%,transparent)"],["Cross","var(--try)"]];
+const IT={
+ "Agent memory":{t:"Second-attempt success by memory (%)",leg:MEM,max:100,rows:[["Execution","50 tasks",[58,60,78]],["Planning","45 tasks",[44.4,71.1,75.6]],["Natural","45 tasks",[53.3,66.7,80]],["Overall","GPT-6.2 Sol",[52.1,65.7,77.9],1]],
+   note:"Short: recent window · Full: whole attempt · Cross: whole attempt plus the first attempt. RoboTwin 2.0 and RoboCasa365."},
+ "Source of gain":{t:"Second-attempt success by first outcome (%)",leg:MEM,max:100,rows:[["First succeeded","",[56.5,70.4,88.9]],["First failed","",[37.5,50,40.6]]],
+   note:"The earlier attempt helps when it succeeded and does not help when it failed."},
+ "End-to-end policies":{t:"Second-attempt success with own history (%)",leg:[["None","var(--habit)"],["Text","var(--try)"],["Warm","color-mix(in oklab,var(--show) 55%,transparent)"],["Persist.","var(--show)"]],max:100,
+   rows:[["π0.5","Execution / Planning",[3.2,3.2,null,null]],["Long-WAM","Execution / Planning",[8.4,8.4,9.5,11.6]],["π0.5","Natural",[65.6,33.3,null,null],1],["Long-WAM","Natural",[81.1,82.2,53.3,42.2]]],
+   note:"Warm: frames injected once · Persist.: frames injected throughout. N/A: not applicable to π0.5."}};
+let f4p="Agent memory";
 $("f4p").innerHTML=Object.keys(IT).map(p=>`<button class="tab" role="tab" aria-selected="${p===f4p}" data-p="${p}" style="--c:var(--try)">${p}</button>`).join("");
-function f4(){divbars($("f4bars"),IT[f4p].map(([k,s,a,b,c])=>({k,s:`split ${s}`,v:+(c-b).toFixed(1),c:"var(--try)",t:`SR1 ${a} · SR2 w/o ${b} · SR2 w/ ${c}`})),-70,35,v=>(v>0?"+":v<0?"−":"")+Math.abs(v));$("f4bars").className="chart";watch($("f4bars"),true)}
+function f4(){const D=IT[f4p];$("f4title").textContent=D.t;$("f4note").textContent=D.note;
+  $("f4leg").innerHTML=D.leg.map(([n,c])=>`<span style="--c:${c}"><i></i>${n}</span>`).join("");
+  hbars($("f4bars"),D.rows.map(([k,s,v,sep])=>({k,s,v,sep:sep?" ":null})),D.leg.map(x=>x[1]),D.max,"");$("f4bars").className="chart";watch($("f4bars"),true)}
 $("f4p").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)return;f4p=b.dataset.p;document.querySelectorAll("#f4p .tab").forEach(x=>x.setAttribute("aria-selected",x===b));f4()});
 
 /* ---------- Finding 5 ---------- */
@@ -1555,7 +1596,7 @@ $("bibtex").textContent=BIB;
 $("copy").onclick=()=>navigator.clipboard.writeText(BIB).then(()=>{$("copy").textContent="Copied";setTimeout(()=>$("copy").textContent="Copy",1500)}).catch(()=>{$("copy").textContent="Select to copy"});
 
 document.querySelectorAll(".chart").forEach(n=>watch(n));
-stats("Instruct");f3();f4();
+stats("Instruct");f2();f3();f4();
 const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cio.unobserve(e.target);const b=e.target.querySelector("b"),n=+b.dataset.n;if(RM)return;const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1100);b.textContent=Math.round(n*ease(k));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}),{threshold:.5});
 document.querySelectorAll(".count").forEach(c=>cio.observe(c));
 {
@@ -2013,7 +2054,7 @@ $("bhands").innerHTML=HANDS.slice(0,6).map(fig).join("");$("bhands2").innerHTML=
 // fix nesting: the hands grid closes and a 4-col grid follows
 const D=[["Instruct","var(--tell)","#4a78d6",[["Semantic",220],["Spatial",240],["Rebind",220],["Motion",180],["Composition",240,"Comp."]]],
  ["Imitate","var(--show)","#3f9e8f",[["Target",380],["Manner",160],["Sequence",180]]],
- ["Iterate","var(--try)","#e0913f",[["Perturb",50,"Pert."],["Natural",50,"Nat."],["Planning",50,"Plan."],["Execution",50,"Exec."]]]];
+ ["Iterate","var(--try)","#e0913f",[["Natural",50,"Nat."],["Planning",100,"Plan."],["Execution",50,"Exec."]]]];
 const TOT=D.reduce((a,t)=>a+t[3].reduce((x,y)=>x+y[1],0),0);
 const START=-72, R0=64,R1=122,R2=126,R3=196;
 const pol=(r,a)=>{const t=(a-90)*Math.PI/180;return[r*Math.cos(t),r*Math.sin(t)]};
