@@ -741,6 +741,65 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 .sa-list li small{display:block;font-size:12px;color:var(--mute);margin-top:2px}
 .sa-src{margin:auto 0 0;font:500 11.5px/1.4 "JetBrains Mono",monospace;color:var(--mute)}
 @media(max-width:760px){.sa-stage{grid-template-columns:1fr}.sa-tabs small{display:none}.sa-try{grid-template-columns:1fr;gap:6px;padding:12px}.sa-try small{display:none}}
+/* Findings: shared reading column and visualization frame */
+#findings .fsum{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin:0 0 24px;overflow:visible}
+#findings .fs{justify-content:center;min-height:44px;padding:8px;white-space:nowrap;border-radius:13px}
+#findings .fcar{scroll-margin-top:92px}
+#findings .finding{grid-template-columns:minmax(0,42fr) minmax(0,58fr);padding:0;gap:0;align-items:stretch;overflow:hidden;background:var(--bg)}
+#findings .ftxt,#findings .fviz{padding:clamp(24px,3vw,38px);min-width:0}
+#findings .ftxt{display:flex;flex-direction:column;align-items:flex-start}
+#findings .no{margin-bottom:20px}
+#findings .ftxt h3{line-height:1.18;margin-bottom:18px;text-wrap:balance}
+#findings .ftxt p{text-align:left;line-height:1.68;text-wrap:pretty;margin-bottom:28px}
+#findings .big{display:grid;width:100%;gap:0;margin-top:auto;min-height:186px;align-content:start}
+#findings .big>div{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);min-height:62px;padding:10px 0}
+#findings .big b{font-size:clamp(22px,2.4vw,29px);letter-spacing:-.035em}
+#findings .big span{margin:0;line-height:1.4;font-size:13px;text-wrap:pretty}
+#findings .fviz{border:0;border-left:1px solid var(--line);border-radius:0;gap:18px;background:color-mix(in srgb,var(--panel) 52%,var(--bg));min-height:0}
+#findings .fviz>h3{font-size:19px;margin:0;line-height:1.35}
+#findings .fviz .legend{margin:0}
+#findings .fviz .note{line-height:1.5}
+#findings .frow{gap:12px}
+#findings #f3k{grid-template-columns:repeat(3,1fr);width:100%}
+#findings .fviz .tabs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;width:100%}
+#findings .fviz .tab{justify-content:center;font-size:14px;line-height:1.25;text-align:center;padding:7px 5px}
+#findings .fviz .hb{row-gap:9px}
+#findings .scrub{margin:0}
+#findings .attn{margin-block:auto}
+#findings #f2avg,#findings #f3bars,#findings #f5a,#findings #f5b{margin-block:auto}
+#findings #f5db{margin:22px 0}
+#findings .fnav{margin-top:24px}
+@media(max-width:950px){
+ #findings .finding{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ #findings .fviz{border:0;border-top:1px solid var(--line)}
+ @supports(grid-template-rows:subgrid){
+  #findings .fcar{grid-template-rows:auto auto}
+  #findings .finding{grid-row:span 2;grid-template-rows:subgrid;row-gap:0}
+ }
+ #findings .big{grid-auto-flow:column;grid-auto-columns:1fr;min-height:0;gap:16px}
+ #findings .big>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:16px 0 0}
+ #findings .big b{font-size:26px}
+ #findings .fsum{gap:8px}
+}
+@media(max-width:620px){
+ #findings .fsum{gap:6px;margin-bottom:16px}
+ #findings .fs{font-size:0;gap:0;padding:0}
+ #findings .fs:after{content:attr(data-label);font-size:15px}
+ #findings .fs i{margin-right:6px;width:6px;height:6px}
+ #findings .ftxt,#findings .fviz{padding:22px 16px}
+ #findings .ftxt p{font-size:15px;margin-bottom:20px}
+ #findings .big{grid-auto-flow:row;gap:0}
+ #findings .big>div{display:grid;align-items:center;min-height:54px;padding:9px 0}
+ #findings .big b{font-size:clamp(19px,6vw,25px)}
+ #findings .fviz .tabs{gap:4px}
+ #findings .fviz .tab{padding:6px 2px;font-size:12px;overflow-wrap:anywhere}
+ #findings .fviz .seg{min-width:0;width:100%}
+ #findings .fviz .seg button{font-size:12px!important;padding:4px!important}
+ #findings .fviz .hb,#findings .fviz .db,#findings .fviz .div{column-gap:6px}
+ #findings .fviz .k,#findings .fviz .bv,#findings .fviz .legend{font-size:12px}
+ #findings .scrub input{min-width:50px}
+ #findings .attn figcaption{font-size:12px;flex-wrap:wrap}
+}
 </style>
 </head>
 <body>
@@ -1122,14 +1181,14 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
   <p class="eyebrow">Findings</p>
   <div class="head"><h2>What we found</h2><p class="lede">Current S1 policies remain only weakly steerable. Telling, showing and trying each steer a different set of capabilities, and no single channel is sufficient across tasks.</p></div>
 
-  <div class="fsum" role="tablist" aria-label="Findings"><button type="button" role="tab" class="fs" style="--c:var(--tell)" data-i="0" aria-selected="true"><i></i>Finding 1</button><button type="button" role="tab" class="fs" style="--c:var(--tell)" data-i="1" aria-selected="false"><i></i>Finding 2</button><button type="button" role="tab" class="fs" style="--c:var(--show)" data-i="2" aria-selected="false"><i></i>Finding 3</button><button type="button" role="tab" class="fs" style="--c:var(--try)" data-i="3" aria-selected="false"><i></i>Finding 4</button><button type="button" role="tab" class="fs" style="--c:var(--try)" data-i="4" aria-selected="false"><i></i>Finding 5</button></div>
+  <div class="fsum" role="tablist" aria-label="Findings"><button type="button" role="tab" class="fs" style="--c:var(--tell)" data-i="0" data-label="01" aria-selected="true"><i></i>Finding 1</button><button type="button" role="tab" class="fs" style="--c:var(--tell)" data-i="1" data-label="02" aria-selected="false"><i></i>Finding 2</button><button type="button" role="tab" class="fs" style="--c:var(--show)" data-i="2" data-label="03" aria-selected="false"><i></i>Finding 3</button><button type="button" role="tab" class="fs" style="--c:var(--try)" data-i="3" data-label="04" aria-selected="false"><i></i>Finding 4</button><button type="button" role="tab" class="fs" style="--c:var(--try)" data-i="4" data-label="05" aria-selected="false"><i></i>Finding 5</button></div>
   <div class="fcar" id="fcar" tabindex="0" aria-label="Findings, one at a time">
   <article class="finding" style="--c:var(--tell)">
     <div class="ftxt">
       <span class="no">Finding 1 · Instruct</span>
       <h3>Language chains skills; visual primitives ground them.</h3>
-      <p>Sub-task text helps a policy chain known skills into new tasks, but does not help it find the right target and can even hurt. Visual primitives do ground the target: attention moves onto the object and its destination.</p>
-      <div class="big"><div><b>+12.7</b><span>Composition, sub-task text</span></div><div><b>+40</b><span>Rebind, visual primitives</span></div></div>
+      <p>Richer language helps a policy chain known skills into new tasks, but does not improve grounding and can even hurt it. Visual primitives depicting the intent improve grounding and motor control, moving attention onto the object and its destination, yet add no gain on multi-skill composition.</p>
+      <div class="big"><div><b>+12.7</b><span>Composition, sub-task text</span></div><div><b>−18.8</b><span>Spatial, sub-task text</span></div><div><b>+40</b><span>Rebind, visual primitives</span></div></div>
     </div>
     <div class="card fviz">
       <h3>Where the policy attends</h3>
@@ -1146,8 +1205,8 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     <div class="ftxt">
       <span class="no">Finding 2 · Frontier agents</span>
       <h3>Agents follow with grippers, fail with dexterous hands.</h3>
-      <p>With a closed-loop harness and prompts that state what success requires, frontier agents reach 50–75% on gripper platforms. On the GR1 humanoid with dexterous hands, almost nothing succeeds. The harness matters too: our minimal closed-loop harness beats three open-source robot-use harnesses.</p>
-      <div class="big"><div><b>50–75%</b><span>gripper platforms</span></div><div><b>4 · 1 / 60</b><span>GR1 episodes, Astra · Opus</span></div><div><b>73%</b><span>our harness vs 58 / 25 / 24%</span></div></div>
+      <p>With a closed-loop harness and prompts that state what success requires, frontier agents reach 50–75% on gripper platforms. On the GR1 humanoid with dexterous hands, almost nothing succeeds: the hand cannot grasp or drops the object. With the same model, the harness alone moves average success from 24% to 82%.</p>
+      <div class="big"><div><b>50–75%</b><span>gripper platforms</span></div><div><b>4 · 1 / 60</b><span>GR1 episodes, Astra · Opus</span></div><div><b>24→82%</b><span>same model, different harness</span></div></div>
     </div>
     <div class="card fviz chart">
       <h3 id="f2title">Average success over splits (%)</h3>
@@ -1161,14 +1220,15 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     <div class="ftxt">
       <span class="no">Finding 3 · Imitate</span>
       <h3>Showing does not yet steer well.</h3>
-      <p>A demonstration partly conveys which object to act on, but rarely how to act or in what order.</p>
-      <div class="big"><div><b>22%</b><span>best Target success</span></div><div><b>0–2%</b><span>Sequence success</span></div></div>
+      <p>A demonstration partly conveys which object to act on, but rarely how to act or in what order. SimpleICL falls back on its prior once the demonstration departs from training, while Zero-WAM follows more but cannot carry out what it sees. Widening the gap between demonstration and scene lowers success further.</p>
+      <div class="big"><div><b>22%</b><span>best Target success</span></div><div><b>0–2%</b><span>Sequence success</span></div><div><b>0.10–0.21</b><span>SimpleICL steering ratio</span></div></div>
     </div>
     <div class="card fviz">
       <h3 id="f3title">Success rate (%) by split</h3>
       <div class="frow"><div class="tabs" role="tablist" id="f3p"></div><div class="seg" id="f3k"></div></div>
-      <div class="legend"><span style="--c:var(--show)"><i></i>Zero-WAM</span><span style="--c:var(--s2)"><i></i>SimpleICL</span></div>
+      <div class="legend" id="f3leg"></div>
       <div id="f3bars"></div>
+      <p class="note" id="f3note"></p>
     </div>
   </article>
 
@@ -1176,7 +1236,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     <div class="ftxt">
       <span class="no">Finding 4 · Iterate</span>
       <h3>Agents reuse what worked; S1 policies gain nothing.</h3>
-      <p>Remembering its own attempts makes a frontier agent succeed more often and faster, but the gain comes from reusing what worked rather than learning from what failed. End-to-end policies do not benefit from their history, and on Natural tasks it even hurts.</p>
+      <p>Remembering its own attempts, within and across tries, makes a frontier agent succeed more often and faster, cutting simulated time by 24%. The gain comes from reusing what worked rather than learning from what failed. End-to-end policies do not benefit from their history, and on Natural tasks it even hurts.</p>
       <div class="big"><div><b>52→78%</b><span>GPT-6.2 Sol, recent window → plus earlier attempt</span></div><div><b>89 vs 41%</b><span>after a success vs after a failure</span></div><div><b>66→33%</b><span>π0.5 with text history, Natural</span></div></div>
     </div>
     <div class="card fviz">
@@ -1192,14 +1252,16 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     <div class="ftxt">
       <span class="no">Finding 5 · Environment shifts</span>
       <h3>A broken habit makes the instruction count.</h3>
-      <p>Lighting and blur barely affect the policy. A strong camera shift cuts original-task success from 98.4% to 50.0%, and the relative gain from sub-stage text doubles.</p>
-      <div class="big"><div><b>27→56%</b><span>relative gain, strong camera</span></div></div>
+      <p>Sub-stage text helps under every perturbation, by 4.1 to 8.5 points. Lighting and blur leave the policy's habits intact and the gain unchanged. A strong camera shift breaks them, cutting original-task success from 98.4% to 50.0%; the relative gain then doubles and moves from Composition to deciding which object to act on and where to put it.</p>
+      <div class="big"><div><b>27→56%</b><span>relative gain, strong camera</span></div><div><b>−7→+11</b><span>Rebind gain, clean → strong camera</span></div></div>
     </div>
     <div class="card fviz chart">
-      <h3>Success on cued tasks (%)</h3>
-      <div class="legend"><span style="--c:var(--habit)"><i style="border-radius:50%"></i>Task instruction only</span><span style="--c:var(--tell)"><i style="border-radius:50%"></i>+ Sub-stage text</span></div>
+      <h3 id="f5title">Success on cued tasks (%)</h3>
+      <div class="frow"><div class="seg" id="f5k"></div></div>
+      <div id="f5a"><div class="legend"><span style="--c:var(--habit)"><i style="border-radius:50%"></i>Task instruction only</span><span style="--c:var(--tell)"><i style="border-radius:50%"></i>+ Sub-stage text</span></div>
       <div id="f5db"></div>
-      <p class="note">Endpoints read from the report's figure (±0.5).</p>
+      <p class="note">π0.5 on LIBERO. Endpoints read from the report's figure (±0.5).</p></div>
+      <div id="f5b" hidden><div class="legend"><span style="--c:var(--tell)"><i></i>Clean</span><span style="--c:var(--try)"><i></i>Strong camera</span></div><div id="f5c1"></div><p class="note">Gain from sub-stage text per category, in points. Clean (top) vs strong camera (bottom).</p></div>
     </div>
   </article>
   </div>
@@ -1522,8 +1584,8 @@ attn();tick();
 /* ---------- Finding 2 ---------- */
 const AG={Astra:{avg:[75.4,74.2,69.4,36.6,5.0],m:[[81,80,98,70,48],[82,87,78,64,60],[80,90,94,35,48],[40,70,17,56,0],[8,17,0,0,0]]},Opus:{avg:[69.2,53.8,58.0,15.4,1.6],m:[[74,74,95,55,48],[70,67,56,52,24],[65,85,74,21,45],[10,20,25,22,0],[8,0,0,0,0]]}};
 const APL=[["LIBERO-Plus","single-arm"],["RoboCasa365","mobile"],["RoboTwin 2.0","bimanual"],["RoboDojo","bimanual"],["GR1","humanoid"]];
-const HN=[["Ours (closed-loop)","var(--tell)"],["JustRUA","var(--s2)"],["Open-RUA","var(--habit)"],["ORA","color-mix(in oklab,var(--tell) 40%,transparent)"]];
-const HA=[["LIBERO-Plus","single-arm",[75,72,47,47]],["RoboCasa365","mobile",[74,44,16,0.8]],["RoboTwin 2.0","bimanual",[69,58,13,23]]];
+const HN=[["Ours (closed-loop)","var(--tell)"],["HexaShell","var(--show)"],["PyRUA-Lean","color-mix(in oklab,var(--show) 45%,transparent)"],["JustRUA","var(--s2)"],["Open-RUA","var(--habit)"],["ORA","color-mix(in oklab,var(--tell) 40%,transparent)"]];
+const HA=[["LIBERO-Plus","single-arm",[75,81,81,72,47,47]],["RoboCasa365","mobile",[74,77,65,44,16,1]],["RoboTwin 2.0","bimanual",[69,88,75,58,13,23]],["Average","3 platforms",[73,82,74,58,25,24]]];
 let f2k="ag";
 const leg=xs=>xs.map(([n,c])=>`<span style="--c:${c}"><i></i>${n}</span>`).join("");
 $("f2k").innerHTML=`<button type="button" data-k="ag" aria-pressed="true">Agents</button><button type="button" data-k="hn" aria-pressed="false">Harnesses</button>`;
@@ -1533,7 +1595,7 @@ function f2(){const ag=f2k==="ag";
   $("f2title").textContent=ag?"Average success over splits (%)":"Harnesses, GPT-6.2 Astra (%)";
   if(ag){$("f2leg").innerHTML=leg([["GPT-6.2 Astra","var(--tell)"],["Claude Opus 5.5","var(--s2)"]]);
     hbars($("f2avg"),APL.map(([k,s],i)=>({k,s,v:[AG.Astra.avg[i],AG.Opus.avg[i]],sep:i===4?"dexterous hands":null})),["var(--tell)","var(--s2)"],100,"%");}
-  else{$("f2leg").innerHTML=leg(HN);hbars($("f2avg"),HA.map(([k,s,v])=>({k,s,v})),HN.map(x=>x[1]),100,"%");}
+  else{$("f2leg").innerHTML=leg(HN);hbars($("f2avg"),HA.map(([k,s,v],i)=>({k,s,v,sep:i===3?" ":null})),HN.map(x=>x[1]),100,"%");}
   $("f2avg").className="chart";watch($("f2avg"),true);}
 $("f2k").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f2k=b.dataset.k;f2()});
 
@@ -1541,10 +1603,17 @@ $("f2k").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 const IM={"LIBERO-Plus":{sr:[[15.3,13.8],[13.3,3.3],[2.0,0.7],[11.3,7.7]],st:[[.64,.21],[.77,.15],[null,null]]},"RoboCasa365":{sr:[[2.2,3.6],[0,2.1],[0,0],[1.0,2.0]],st:[[0,.39],[0,.41],[null,null]]},"RoboTwin 2.0":{sr:[[22.2,27.5],[4.4,7.2],[0,0],[8.9,11.6]],st:[[.41,.43],[.36,.53],[null,null]]}};
 let f3p="RoboTwin 2.0",f3k="sr";
 $("f3p").innerHTML=Object.keys(IM).map(p=>`<button class="tab" role="tab" aria-selected="${p===f3p}" data-p="${p}" style="--c:var(--show)">${p}</button>`).join("");
-$("f3k").innerHTML=`<button type="button" data-k="sr" aria-pressed="true">Success rate</button><button type="button" data-k="st" aria-pressed="false">Steering ratio</button>`;
+$("f3k").innerHTML=`<button type="button" data-k="sr" aria-pressed="true">Success rate</button><button type="button" data-k="st" aria-pressed="false">Steering ratio</button><button type="button" data-k="gap" aria-pressed="false">Demo gap</button>`;
+const GAP=[["L0","Default",[22.2,15.3]],["L1","Layout",[13.3,12.0]],["L2","Instance",[12.9,12.4]],["L3","Category",[11.6,4.7]]];
 document.querySelectorAll("#f3k button").forEach(b=>b.style.cssText="all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:40px;padding:6px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px");
 function f3(){const D=IM[f3p],sr=f3k==="sr";
   document.querySelectorAll("#f3k button").forEach(b=>{const on=b.dataset.k===f3k;b.setAttribute("aria-pressed",on);b.style.background=on?"var(--ink)":"transparent";b.style.color=on?"var(--bg)":"var(--ink)"});
+  $("f3p").style.visibility=f3k==="gap"?"hidden":"";
+  if(f3k==="gap"){$("f3title").textContent="Zero-WAM Target success as the demo departs from the scene (%)";
+    $("f3leg").innerHTML=leg([["RoboTwin 2.0","var(--show)"],["LIBERO-Plus","var(--s2)"]]);
+    $("f3note").textContent="Each level keeps what the task depends on, so a policy that follows the intent should be unaffected.";
+    hbars($("f3bars"),GAP.map(([k,s,v])=>({k,s,v})),["var(--show)","var(--s2)"],30,"%");$("f3bars").className="chart";watch($("f3bars"),true);return}
+  $("f3leg").innerHTML=leg([["Zero-WAM","var(--show)"],["SimpleICL","var(--s2)"]]);$("f3note").textContent=sr?"":"N/A: Sequence has no paired original task.";
   $("f3title").textContent=sr?"Success rate (%) by split":"Steering ratio by split";
   const rows=(sr?["Target","Manner","Sequence","Average"]:["Target","Manner","Sequence"]).map((k,i)=>({k,v:(sr?D.sr:D.st)[i],sep:sr&&i===3?" ":null}));
   hbars($("f3bars"),rows,["var(--show)","var(--s2)"],sr?30:1,sr?"%":"");$("f3bars").className="chart";watch($("f3bars"),true);}
@@ -1572,6 +1641,16 @@ $("f4p").addEventListener("click",e=>{const b=e.target.closest(".tab");if(!b)ret
 const RB=[["Clean",27.3,7.4],["Weak camera",29.2,4.1],["Weak lighting",27.8,7.6],["Weak blur",28.0,8.5],["Strong camera",9.3,5.2,1],["Strong lighting",29.4,4.6],["Strong blur",26.4,5.9]];
 const RX=45;
 $("f5db").innerHTML=`<div class="db">${RB.map(([k,a,g,hi],i)=>`<div class="k" style="${hi?"color:var(--try)":""}">${k}</div><div class="dtr" style="--c:var(--tell)"><div class="dl" style="--a:${a/RX*100}%;--w:${g/RX*100}%;--d:${i*.08}s"></div><div class="dot b" style="--a:${a/RX*100}%;--c:var(--habit)"></div><div class="dot e" style="--a:${a/RX*100}%;--e:${(a+g)/RX*100}%;--d:${i*.08}s"></div></div><div class="v" style="--c:${hi?"var(--try)":"var(--tell)"}">+${g}</div>`).join("")}<div></div><div class="axis"><span>0</span><span>15</span><span>30</span><span>45</span></div><div></div></div>`;
+
+const CG=[["Semantic",-5,2],["Spatial",2.3,5.7],["Rebind",-7,11],["Motion",12,6],["Composition",32.7,4]];
+$("f5k").innerHTML=`<button type="button" data-k="p" aria-pressed="true">By perturbation</button><button type="button" data-k="c" aria-pressed="false">By category</button>`;
+document.querySelectorAll("#f5k button").forEach(b=>b.style.cssText="all:unset;box-sizing:border-box;cursor:pointer;text-align:center;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);font-weight:600;font-size:14px");
+let f5k="p";
+function f5(){document.querySelectorAll("#f5k button").forEach(b=>{const on=b.dataset.k===f5k;b.setAttribute("aria-pressed",on);b.style.background=on?"var(--ink)":"transparent";b.style.color=on?"var(--bg)":"var(--ink)"});
+  $("f5a").hidden=f5k!=="p";$("f5b").hidden=f5k!=="c";$("f5title").textContent=f5k==="p"?"Success on cued tasks (%)":"Where the gain comes from (points)";
+  if(f5k==="c"){const rows=[];CG.forEach(([k,a,b])=>{rows.push({k,s:"clean",v:a,c:"var(--tell)"});rows.push({k:"",s:"strong camera",v:b,c:"var(--try)"})});
+    divbars($("f5c1"),rows,-10,35,v=>(v>0?"+":"")+v);$("f5c1").className="chart";watch($("f5c1"),true)}}
+$("f5k").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;f5k=b.dataset.k;f5()});f5();
 
 /* ---------- rollouts ---------- */
 const SV="assets/videos/strip/";
@@ -1605,7 +1684,7 @@ let cur=0;
 const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));car.scrollTo({left:slides[i].offsetLeft-slides[0].offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
 const mark=i=>{cur=i;cnt.textContent=`${i+1} / ${slides.length}`;pv.disabled=i===0;nx.disabled=i===slides.length-1;tabs.forEach((t,k)=>t.setAttribute("aria-selected",k===i))};
 car.addEventListener("scroll",()=>{const i=Math.round(car.scrollLeft/(slides[1].offsetLeft-slides[0].offsetLeft));if(i!==cur)mark(i)},{passive:true});
-tabs.forEach((t,i)=>t.onclick=()=>{go(i);const r=car.getBoundingClientRect();if(r.top<0||r.top>innerHeight*.6)car.scrollIntoView({block:"start",behavior:"smooth"})});
+tabs.forEach((t,i)=>t.onclick=()=>{go(i)});
 pv.onclick=()=>go(cur-1);nx.onclick=()=>go(cur+1);
 car.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
 mark(0);
