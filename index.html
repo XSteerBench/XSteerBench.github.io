@@ -1278,7 +1278,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
   <article class="finding" style="--c:var(--try)">
     <div class="ftxt">
       <span class="no">Finding 4 · Iterate</span>
-      <h3>Agents learn from their attempts, even failed ones; S1 policies do not.</h3>
+      <h3>Agents learn from their attempts; S1 policies do not.</h3>
       <p>Memory makes a frontier agent succeed more often and more efficiently. The full history of the current attempt raises second-attempt success from 52.1% to 67.1%, and access to the first attempt lifts it to 83.6% while cutting simulated time by 23%. Even a failed first attempt helps: success after a failure rises from 36.8% to 62.1%, and after a success from 80.8% to 93.3%. End-to-end policies do not benefit from their own experience, and on Natural tasks it can hurt.</p>
       <div class="big wide"><div><b>52.1→83.6%</b><span>GPT-6.2 Sol, recent window → plus first attempt</span></div><div><b>36.8→62.1%</b><span>after a failed first attempt</span></div><div><b>65.6→33.3%</b><span>π0.5 with text history, Natural</span></div></div>
     </div>
