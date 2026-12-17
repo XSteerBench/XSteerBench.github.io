@@ -794,6 +794,8 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
 #findings .big{display:grid;width:100%;gap:0;margin-top:auto;min-height:186px;align-content:start}
 #findings .big>div{display:grid;grid-template-columns:42% 1fr;gap:12px;align-items:center;border-top:1px solid var(--line);min-height:62px;padding:10px 0}
 #findings .big b{font-size:clamp(22px,2.4vw,29px);letter-spacing:-.035em}
+#findings .big.wide>div{grid-template-columns:56% 1fr}
+#findings .big.wide b{font-size:clamp(20px,2.1vw,26px)}
 #findings .big span{margin:0;line-height:1.4;font-size:13px;text-wrap:pretty}
 #findings .fviz{border:0;border-left:1px solid var(--line);border-radius:0;gap:18px;background:color-mix(in srgb,var(--panel) 52%,var(--bg));min-height:0}
 #findings .fviz>h3{font-size:19px;margin:0;line-height:1.35}
@@ -1276,9 +1278,9 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
   <article class="finding" style="--c:var(--try)">
     <div class="ftxt">
       <span class="no">Finding 4 · Iterate</span>
-      <h3>Agents reuse what worked; S1 policies gain nothing.</h3>
-      <p>Remembering its own attempts, within and across tries, makes a frontier agent succeed more often and faster, cutting simulated time by 24%. The gain comes from reusing what worked rather than learning from what failed. End-to-end policies do not benefit from their history, and on Natural tasks it even hurts.</p>
-      <div class="big"><div><b>52→78%</b><span>GPT-6.2 Sol, recent window → plus earlier attempt</span></div><div><b>89 vs 41%</b><span>after a success vs after a failure</span></div><div><b>66→33%</b><span>π0.5 with text history, Natural</span></div></div>
+      <h3>Agents learn from their attempts, even failed ones; S1 policies do not.</h3>
+      <p>Memory makes a frontier agent succeed more often and more efficiently. The full history of the current attempt raises second-attempt success from 52.1% to 67.1%, and access to the first attempt lifts it to 83.6% while cutting simulated time by 23%. Even a failed first attempt helps: success after a failure rises from 36.8% to 62.1%, and after a success from 80.8% to 93.3%. End-to-end policies do not benefit from their own experience, and on Natural tasks it can hurt.</p>
+      <div class="big wide"><div><b>52.1→83.6%</b><span>GPT-6.2 Sol, recent window → plus first attempt</span></div><div><b>36.8→62.1%</b><span>after a failed first attempt</span></div><div><b>65.6→33.3%</b><span>π0.5 with text history, Natural</span></div></div>
     </div>
     <div class="card fviz">
       <h3 id="f4title">Second-attempt success by memory (%)</h3>
@@ -1684,13 +1686,13 @@ $("f3k").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
 /* ---------- Finding 4 ---------- */
 const MEM=[["Short","var(--habit)"],["Full","color-mix(in oklab,var(--try) 50%,transparent)"],["Cross","var(--try)"]];
 const IT={
- "Agent memory":{t:"Second-attempt success by memory (%)",leg:MEM,max:100,rows:[["Execution","50 tasks",[58,60,78]],["Planning","45 tasks",[44.4,71.1,75.6]],["Natural","45 tasks",[53.3,66.7,80]],["Overall","GPT-6.2 Sol",[52.1,65.7,77.9],1]],
-   note:"Short: recent window · Full: whole attempt · Cross: whole attempt plus the first attempt. RoboTwin 2.0 and RoboCasa365."},
- "Source of gain":{t:"Second-attempt success by first outcome (%)",leg:MEM,max:100,rows:[["First succeeded","",[56.5,70.4,88.9]],["First failed","",[37.5,50,40.6]]],
-   note:"The earlier attempt helps when it succeeded and does not help when it failed."},
- "End-to-end policies":{t:"Second-attempt success with own history (%)",leg:[["None","var(--habit)"],["Text","var(--try)"],["Warm","color-mix(in oklab,var(--show) 55%,transparent)"],["Persist.","var(--show)"]],max:100,
-   rows:[["π0.5","Execution / Planning",[3.2,3.2,null,null]],["Long-WAM","Execution / Planning",[8.4,8.4,9.5,11.6]],["π0.5","Natural",[65.6,33.3,null,null],1],["Long-WAM","Natural",[81.1,82.2,53.3,42.2]]],
-   note:"Warm: frames injected once · Persist.: frames injected throughout. N/A: not applicable to π0.5."}};
+ "Agent memory":{t:"Second-attempt success by memory (%)",leg:MEM,max:100,rows:[["Execution","",[58.0,64.0,80.0]],["Planning","",[44.4,75.6,92.2]],["Natural","",[53.3,62.2,78.9]],["Overall","GPT-6.2 Sol",[52.1,67.1,83.6],1]],
+   note:"Short: recent window · Full: whole attempt · Cross: whole attempt plus the first attempt. RoboTwin 2.0 and RoboCasa365 (Tab. 1 of the paper)."},
+ "Source of gain":{t:"Second-attempt success by first outcome (%)",leg:MEM,max:100,rows:[["First succeeded","",[60.6,80.8,93.3]],["First failed","",[33.3,36.8,62.1]]],
+   note:"Even a failed first attempt helps: Cross adds 25.3 points over Full after a failure."},
+ "End-to-end policies":{t:"Second-attempt success with own history (%)",leg:[["Native","var(--habit)"],["Text","var(--try)"],["Visual","var(--show)"]],max:100,
+   rows:[["π0.5","Execution",[4.0,2.0,null]],["Long-WAM","Execution",[2.0,2.0,6.0]],["π0.5","Planning",[2.2,4.4,null],1],["Long-WAM","Planning",[15.6,15.6,17.8]],["π0.5","Natural",[65.6,33.3,null],1],["Long-WAM","Natural",[81.1,82.2,42.2]]],
+   note:"Native: default inputs · Text: summary of the first attempt · Visual: frames from the first attempt throughout. Visual is not applicable to π0.5."}};
 let f4p="Agent memory";
 $("f4p").innerHTML=Object.keys(IT).map(p=>`<button class="tab" role="tab" aria-selected="${p===f4p}" data-p="${p}" style="--c:var(--try)">${p}</button>`).join("");
 function f4(){const D=IT[f4p];$("f4title").textContent=D.t;$("f4note").textContent=D.note;
