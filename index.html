@@ -198,6 +198,8 @@ button{font:inherit;color:inherit}
 .abs p+p{margin-top:16px}
 .abs strong{font-weight:650;color:light-dark(#243a8f,#a9b8ff)}
 .feats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;width:min(1180px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);margin-top:44px}
+.promo{width:min(1180px,calc(100vw - 48px));position:relative;left:50%;transform:translateX(-50%);margin-top:28px;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;aspect-ratio:16/9}
+.promo video{display:block;width:100%;height:100%}
 .feat{display:flex;flex-direction:column;gap:6px;padding:18px 16px 16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in oklab,var(--ink) 2.5%,transparent);animation:featFloat 6s ease-in-out infinite;animation-delay:calc(var(--i)*-1.2s)}
 .feat svg{width:26px;height:26px;color:var(--tell);margin-bottom:4px}
 .feat b{font:700 17px/1.25 "Inter Tight",Inter,sans-serif;color:var(--ink)}
@@ -883,6 +885,7 @@ h2{font-size:clamp(34px,4.4vw,54px);line-height:1.02}
     <div class="feat" style="--i:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.5-8 4.5-8-4.5z"/><path d="M4 12l8 4.5 8-4.5"/><path d="M4 16.5L12 21l8-4.5"/></svg><b>One unified platform</b><span>Policies, hierarchical systems and agents, one protocol</span></div>
     <div class="feat" style="--i:4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.8V16h5v-.3c0-.7.4-1.4 1-1.8A6 6 0 0 0 12 3z"/></svg><b>5 findings</b><span>Actionable insights for designing steerable systems</span></div>
   </div>
+  <div class="promo"><video src="assets/videos/xsteer.mp4" poster="assets/videos/xsteer_poster.jpg" controls playsinline preload="metadata" aria-label="XSteer overview video"></video></div>
 </div>
 </div></section>
 
